@@ -1,3 +1,4 @@
+
 Tags are indicated by the double mustaches. `{{person}}` is a tag, as is `{{#person}}`. In both examples, we'd refer to "person" as the key or tag key. Let's talk about the different types of tags.
 
 
@@ -12,7 +13,7 @@ You can also use `&` to unescape a variable: `{{& name}}`. This may be useful wh
 
 By default a variable "miss" returns an empty string.
 
-#### Template:
+**Template:**
 
 ```html+jinja
 * {{name}}
@@ -21,7 +22,7 @@ By default a variable "miss" returns an empty string.
 * {{{company}}}
 ```
 
-#### Data:
+**Data:**
 
 ```php
 <?php
@@ -31,7 +32,7 @@ array(
 );
 ```
 
-#### Output:
+**Output:**
 
 ```
 * Chris
@@ -62,7 +63,7 @@ The behavior of the section is determined by the value of the key.
 If the person key exists and has a value of false or an empty list, the HTML between the pound and slash will not be displayed.
 
 
-#### Template:
+**Template:**
 
 ```html+jinja
 Shown.
@@ -71,7 +72,7 @@ Shown.
 {{/nothin}}
 ```
 
-#### Data:
+**Data:**
 
 ```php
 <?php
@@ -80,7 +81,7 @@ array(
 );
 ```
 
-#### Output:
+**Output:**
 
 ```
 Shown.
@@ -94,7 +95,7 @@ If the person key exists and has a non-false value, the HTML between the pound a
 When the value is a non-empty list, the text in the block will be displayed once for each item in the list. The context of the block will be set to the current item for each iteration. In this way we can loop over collections.
 
 
-#### Template:
+**Template:**
 
 ```html+jinja
 {{#repo}}
@@ -102,7 +103,7 @@ When the value is a non-empty list, the text in the block will be displayed once
 {{/repo}}
 ```
 
-#### Data:
+**Data:**
 
 ```
 array(
@@ -110,11 +111,11 @@ array(
     array('name' => "resque" ),
     array('name' => "hub" ),
     array('name' => "rip" ),
-  )
+  ),
 );
 ```
 
-#### Output:
+**Output:**
 
 ```
 <b>resque</b>
@@ -128,7 +129,7 @@ array(
 When the value is [[callable]] — such as an anonymous function — the callable will be invoked and passed the block of text. The text passed is the literal block, unrendered. `{{tags}}` will not have been expanded. In this way you can implement filters or caching. The return value of the lambda will be rendered as if it were the original block.
 
 
-#### Template:
+**Template:**
 
 ```html+jinja
 {{#wrapped}}
@@ -136,7 +137,7 @@ When the value is [[callable]] — such as an anonymous function — the callabl
 {{/wrapped}}
 ```
 
-#### Data:
+**Data:**
 
 ```php
 <?php
@@ -144,13 +145,13 @@ array(
   'name' => "Willy",
   'wrapped' => function() {
     return function(text) {
-      return "<b>" + render(text) + "</b>"
+      return "<b>" + render(text) + "</b>";
     }
   }
-)
+);
 ```
 
-#### Output:
+**Output:**
 
 ```
 <b>Willy is awesome.</b>
@@ -161,7 +162,7 @@ array(
 
 When the value is non-false but not a list, it will be used as the context for a single rendering of the block.
 
-#### Template:
+**Template:**
 
 ```html+jinja
 {{#person?}}
@@ -169,18 +170,18 @@ When the value is non-false but not a list, it will be used as the context for a
 {{/person?}}
 ```
 
-#### Data:
+**Data:**
 
 ```php
 <?php
 array(
     'person?' => array(
-        'name' => 'Jon'
-    )
+        'name' => 'Jon',
+    ),
 );
 ```
 
-#### Output:
+**Output:**
 
 ```
 Hi Jon!
@@ -193,14 +194,7 @@ If the value is a non-associative array, Mustache provides an "implicit iterator
 
 Inside a section context, the implicit iterator refers to the current loop value:
 
-#### Data:
-
-```php
-<?php
-array('colors' => array('red', 'blue', 'green'));
-```
-
-#### Template:
+**Template:**
 
 ```html+jinja
 {{#colors}}
@@ -208,7 +202,14 @@ array('colors' => array('red', 'blue', 'green'));
 {{/colors}}
 ```
 
-#### Output:
+**Data:**
+
+```php
+<?php
+array('colors' => array('red', 'blue', 'green'));
+```
+
+**Output:**
 
 ```
  * red
@@ -224,7 +225,7 @@ An inverted section begins with a caret (hat) and ends with a slash. That is, `{
 
 While sections can be used to render text one or more times based on the value of the key, inverted sections may render text once based on the inverse value of the key. That is, they will be rendered if the key doesn't exist, is false, or is an empty list.
 
-#### Template:
+**Template:**
 
 ```html+jinja
 {{#repo}}
@@ -235,7 +236,7 @@ While sections can be used to render text one or more times based on the value o
 {{/repo}}
 ```
 
-#### Data:
+**Data:**
 
 ```php
 <?php
@@ -244,7 +245,7 @@ array(
 );
 ```
 
-#### Output:
+**Output:**
 
 ```
 No repos :(
@@ -254,7 +255,7 @@ No repos :(
 Comments
 --------
 
-Comments begin with a bang and are ignored. The following #### template:
+Comments begin with a bang and are ignored. The following **template:**
 
 ```html+jinja
 <h1>Today{{! ignore me }}.</h1>
@@ -278,7 +279,7 @@ Partials are rendered at runtime (as opposed to compile time), so recursive part
 
 They also inherit the calling context. In this way you may want to think of partials as includes, or template expansion, even though it's not literally true.
 
-For example, this #### template:
+For example, this template:
 
 ```html+jinja
 <h2>Names</h2>
@@ -293,7 +294,7 @@ For example, this #### template:
 <strong>{{name}}</strong>
 ```
 
-Can be thought of as a single, expanded #### template:
+Can be thought of as a single, expanded template:
 
 ```html+jinja
 <h2>Names</h2>
