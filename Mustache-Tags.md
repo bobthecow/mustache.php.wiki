@@ -1,4 +1,3 @@
-
 Tags are indicated by the double mustaches. `{{person}}` is a tag, as is `{{#person}}`. In both examples, we'd refer to "person" as the key or tag key. Let's talk about the different types of tags.
 
 
@@ -321,6 +320,6 @@ Consider the following contrived example:
 
 Here we have a list with three items. The first item uses the default tag style, the second uses ERB style as defined by the Set Delimiter tag, and the third returns to the default style after yet another Set Delimiter declaration.
 
-According to ctemplates, this "is useful for languages like TeX, where double-braces may occur in the text and are awkward to use for markup."
+According to [ctemplates](http://code.google.com/p/ctemplate/), this "is useful for languages like TeX, where double-braces may occur in the text and are awkward to use for markup."
 
 Custom delimiters may not contain whitespace or the equals sign.
