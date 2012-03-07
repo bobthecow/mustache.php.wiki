@@ -12,7 +12,7 @@ Mustache.php requires at least **PHP 5.2.x** to run.
 Installation
 ------------
 
-Download the [latest release as a zip](https://github.com/bobthecow/mustache.php/tags), check out the Git repo as a submodule to your project, or simply copy the single file into your project directory.
+Download the [latest release as a zip](https://github.com/bobthecow/mustache.php/tags), check out [the Git repo](https://github.com/bobthecow/mustache.php) as a submodule to your project, or simply copy [the single Mustache.php file](https://github.com/bobthecow/mustache.php/blob/master/Mustache.php) into your project directory.
 
 
 Basic usage
