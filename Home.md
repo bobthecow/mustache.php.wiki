@@ -18,6 +18,8 @@ Download the [latest release as a zip](https://github.com/bobthecow/mustache.php
 Basic usage
 -----------
 
+### Setup
+
 First, you need to load the class into your project:
 
 ```php
@@ -28,8 +30,7 @@ require_once '/path/to/project/mustache/Mustache.php';
 There's no step two, really.
 
 
-What are you waiting for?
--------------------------
+### What are you waiting for?
 
 ```php
 <?php
