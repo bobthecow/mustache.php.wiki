@@ -1,4 +1,3 @@
-
 Tags are indicated by the double mustaches. `{{person}}` is a tag, as is `{{#person}}`. In both examples, we'd refer to "person" as the key or tag key. Let's talk about the different types of tags.
 
 
