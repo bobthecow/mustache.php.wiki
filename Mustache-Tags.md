@@ -6,7 +6,7 @@ Variables
 
 The most basic tag type is the variable. A `{{name}}` tag in a basic template will try to find the `name` key in the current context. If there is no `name` key, nothing will be rendered.
 
-All variables are HTML [[escaped]] by default. If you want to return unescaped HTML, use the triple mustache: `{{{name}}}`.
+All variables are HTML escaped by default. If you want to return unescaped HTML, use the triple mustache: `{{{name}}}`.
 
 You can also use `&` to unescape a variable: `{{& name}}`. This may be useful when changing delimiters.
 
