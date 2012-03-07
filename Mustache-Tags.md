@@ -187,6 +187,36 @@ Hi Jon!
 ```
 
 
+### Implicit iterator
+
+If the value is a non-associative array, Mustache provides an "implicit iterator" to access the current scope. It looks like this: `{{.}}`.
+
+Inside a section context, the implicit iterator refers to the current loop value:
+
+#### Data:
+
+```php
+<?php
+array('colors' => array('red', 'blue', 'green'));
+```
+
+#### Template:
+
+```html+jinja
+{{#colors}}
+ * {{.}}
+{{/colors}}
+```
+
+#### Output:
+
+```
+ * red
+ * blue
+ * green
+```
+
+
 Inverted Sections
 -----------------
 
