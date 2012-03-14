@@ -57,6 +57,13 @@ A section begins with a pound and ends with a slash. That is, `{{#person}}` begi
 The behavior of the section is determined by the value of the key.
 
 
+### Lists vs Hashes
+
+In most languages there are two distinct array types: list and hash (or whatever you want to call them). Lists should be iterated, hashes should be treated as objects. Mustache follows this paradigm for Ruby, Javascript, Java, Python, etc.
+
+PHP, however, treats lists and hashes as one primitive type: array. So Mustache.php needs a way to distinguish between arrays which should be iterated, and arrays which should be treated as hashes. Arrays with consecutive numeric indexes (starting with 0) are an iterable list, and anything else is treated as a section context.
+
+
 ### False Values or Empty Lists
 
 If the person key exists and has a value of false or an empty list, the HTML between the pound and slash will not be displayed.
