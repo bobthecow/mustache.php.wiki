@@ -56,7 +56,7 @@ A section begins with a pound and ends with a slash. That is, `{{#person}}` begi
 
 The behavior of the section is determined by the value of the key.
 
-
+<a id="hashes"></a>
 ### Lists vs Hashes
 
 In most languages there are two distinct array types: list and hash (or whatever you want to call them). Lists should be iterated, hashes should be treated as objects. Mustache follows this paradigm for Ruby, Javascript, Java, Python, etc.
