@@ -30,7 +30,11 @@ Basic usage
 
 ### Setup
 
-First, you need to register the autoloader:
+If you installed Mustache using Composer, your Composer autoloader will handle loading classes.
+
+If not, you can add Mustache to your [PSR-0 compatible autoloader](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-0.md).
+
+Otherwise, you will need to register the Mustache autoloader:
 
 ```php
 <?php
