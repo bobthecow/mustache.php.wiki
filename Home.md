@@ -30,7 +30,7 @@ Basic usage
 
 ### Setup
 
-**First, you'll need an autoloader.**
+First, you'll need an autoloader.
 
  * If you installed Mustache using Composer, your Composer autoloader will handle loading classes.
 
@@ -44,7 +44,7 @@ Basic usage
     Mustache_Autoloader::register();
     ```
 
-**There's no step two, really.**
+There's no step two, really.
 
 
 ### What are you waiting for?
