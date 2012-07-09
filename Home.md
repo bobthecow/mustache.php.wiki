@@ -30,11 +30,12 @@ Basic usage
 
 ### Setup
 
-First, you need to load the class into your project:
+First, you need to register the autoloader:
 
 ```php
 <?php
-require_once '/path/to/project/mustache/Mustache.php';
+require '/path/to/mustache/src/Mustache/Autoloader.php';
+Mustache_Autoloader::register();
 ```
 
 There's no step two, really.
@@ -44,8 +45,72 @@ There's no step two, really.
 
 ```php
 <?php
-$m = new Mustache;
+$m = new Mustache_Engine;
 echo $m->render('Hello, {{planet}}!', array('planet' => 'World')); // "Hello, world!"
+```
+
+
+Constructor options
+-------------------
+
+### `template_class_prefix`
+
+The class prefix for compiled templates. Defaults to `__Mustache_`.
+
+### `cache`
+
+A cache directory for compiled templates. Mustache will not cache templates unless this is set.
+
+### `loader`
+
+A Mustache template loader instance. Uses a StringLoader if not specified.
+
+### `partials_loader`
+
+A Mustache loader instance for partials. If none is specified, defaults to a StringLoader for the supplied `partials` option, if present, and falls back to the default `loader`.
+
+### `partials`
+
+An array of Mustache partials. Useful for quick-and-dirty string template loading, but not as efficient or lazy as a Filesystem (or database) loader.
+
+### `helpers`
+
+An array of 'helpers'. Helpers can be global variables or objects, closures (e.g. for higher order sections), or any other valid Mustache context value. They will be prepended to the context stack, so they will be available in any template loaded by this Mustache instance.
+
+### `escape`
+
+An 'escape' callback, responsible for escaping double-mustache variables. Defaults to `htmlspecialchars`.
+
+### `charset`
+
+Character set for `htmlspecialchars`. Defaults to `UTF-8`.
+
+
+Using all these options
+-----------------------
+
+```php
+<?php
+
+require '/path/to/mustache/src/Mustache/Autoloader.php';
+Mustache_Autoloader::register();
+
+$mustache = new Mustache_Engine(array(
+    'template_class_prefix' => '__MyTemplates_',
+    'cache' => dirname(__FILE__).'/tmp/cache/mustache',
+    'loader' => new Mustache_Loader_FilesystemLoader(dirname(__FILE__).'/views'),
+    'partials_loader' => new Mustache_Loader_FilesystemLoader(dirname(__FILE__).'/views/partials'),
+    'helpers' => array('i18n' => function($text) {
+        // do something translatey here...
+    }),
+    'escape' => function($value) {
+        return htmlspecialchars($value, ENT_COMPAT, 'UTF-8');
+    },
+    'charset' => 'ISO-8859-1',
+);
+
+$tpl = $mustache->loadTemplate('foo'); // loads __DIR__.'/views/foo.mustache';
+echo $tpl->render(array('bar' => 'baz'));
 ```
 
 
