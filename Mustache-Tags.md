@@ -150,8 +150,8 @@ When the value is [[callable]] — such as an anonymous function — the callabl
 array(
   'name' => "Willy",
   'wrapped' => function() {
-    return function(text) {
-      return "<b>" + render(text) + "</b>";
+    return function($text) {
+      return "<b>" . $text . "</b>";
     }
   }
 );
