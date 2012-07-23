@@ -149,10 +149,8 @@ When the value is [[callable]] — such as an anonymous function — the callabl
 <?php
 array(
   'name' => "Willy",
-  'wrapped' => function() {
-    return function($text) {
-      return "<b>" . $text . "</b>";
-    }
+  'wrapped' => function($text) {
+    return "<b>" . $text . "</b>";
   }
 );
 ```
