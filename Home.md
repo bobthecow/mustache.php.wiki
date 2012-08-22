@@ -113,7 +113,7 @@ $mustache = new Mustache_Engine(array(
         return htmlspecialchars($value, ENT_COMPAT, 'UTF-8');
     },
     'charset' => 'ISO-8859-1',
-);
+));
 
 $tpl = $mustache->loadTemplate('foo'); // loads __DIR__.'/views/foo.mustache';
 echo $tpl->render(array('bar' => 'baz'));
