@@ -113,7 +113,7 @@ When the value is a non-empty list, the text in the block will be displayed once
 
 ```
 array(
-  'repo': array(
+  'repo' => array(
     array('name' => "resque" ),
     array('name' => "hub" ),
     array('name' => "rip" ),
