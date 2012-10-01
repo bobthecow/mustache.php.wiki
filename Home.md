@@ -8,7 +8,7 @@ Prerequisites
 
 Mustache.php requires at least **PHP 5.2.x** to run.
 
-To run the unit tests you'd need at least **PHPUnit 3.5**.
+The test suite requires at least **PHPUnit 3.5**.
 
 
 Installation
