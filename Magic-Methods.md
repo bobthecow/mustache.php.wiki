@@ -54,6 +54,6 @@ This will render as:
 
     unknown value: Bob
 
-This is because inside the `{{# foo }}` section, the `__call` method on `Foo` would mask the `{{ label }}` lookup higher in the context stack, returning `unknown value` instead of `name`. This is obviously not what you would expect.
+This is because inside the `{{# foo }}` section, the `__call` method on `Foo` would mask the `{{ label }}` lookup higher in the [context stack](https://github.com/bobthecow/mustache.php/wiki/Variable-Resolution), returning `unknown value` instead of `name`. This is obviously not what you would expect.
 
 The good news is that you can use `__isset` and `__get` instead, just like you would normally use `__call` :)
