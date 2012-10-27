@@ -128,3 +128,4 @@ Further documentation
  * [[Mustache tags]]
  * [[Dot notation]]
  * [[Variable resolution]]
+ * [[Magic Methods]]
