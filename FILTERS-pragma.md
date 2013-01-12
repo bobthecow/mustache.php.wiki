@@ -14,7 +14,7 @@ More specifically:
  6. Filters are only available for interpolation (`{{ foo }}`) tags. You can't use 'em in section or partial tags.
  7. Filters are not intended to replace a proper View or ViewModel. While they can be (ab)used to add logic to your templates, please resist the temptation and keep your logic in code.
 
-In practice, it probably looks something like this:
+In practice, they look something like this:
 
 ```php
 <?php
