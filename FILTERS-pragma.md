@@ -11,6 +11,7 @@ More specifically:
  3. Values are not coerced into strings (or escaped) until they come out the other end of the pipe.
  4. Unlike nested sections, the first value in the pipe is fetched prior to passing it to the next lambda.
  5. If any filter is not found, or is non-callable, an UnexpectedValueException is thrown.
+ 6. Filters are only available for interpolation (`{{ foo }}`) tags. You can't use 'em in section or partial tags.
 
 In practice, it probably looks something like this:
 
