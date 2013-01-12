@@ -99,7 +99,7 @@ Character set for `htmlspecialchars`. Defaults to `UTF-8`.
 
 ### `logger`
 
-A Mustache logger instance. No logging will occur unless this is set. Using a PSR-3 compatible logging library—such as [Monolog](https://github.com/Seldaek/monolog)—is highly recommended. A simple stream logger implementation is available as well.
+A Mustache logger instance. No logging will occur unless this is set. Using a [PSR-3 compatible](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-3-logger-interface.md) logging library—such as [Monolog](https://github.com/Seldaek/monolog)—is highly recommended. A simple stream logger implementation is available as well.
 
 
 Using all these options
