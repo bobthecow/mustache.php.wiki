@@ -139,3 +139,4 @@ Further documentation
  * [[Dot notation]]
  * [[Variable resolution]]
  * [[Magic Methods]]
+ * [[Pragmas]]
