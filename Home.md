@@ -69,6 +69,10 @@ The class prefix for compiled templates. Defaults to `__Mustache_`.
 
 A cache directory for compiled templates. Mustache will not cache templates unless this is set.
 
+### `cache_file_mode`
+
+Override default permissions for cache files. Defaults to using the system-defined umask. It is *strongly* recommended that you configure your umask properly rather than overriding permissions here.
+
 ### `loader`
 
 A Mustache template loader instance. Uses a StringLoader if not specified.
@@ -93,6 +97,10 @@ An 'escape' callback, responsible for escaping double-mustache variables. Defaul
 
 Character set for `htmlspecialchars`. Defaults to `UTF-8`.
 
+### `logger`
+
+A Mustache logger instance. No logging will occur unless this is set. Using a PSR-3 compatible logging library—such as [Monolog](https://github.com/Seldaek/monolog)—is highly recommended. A simple stream logger implementation is available as well.
+
 
 Using all these options
 -----------------------
@@ -106,6 +114,7 @@ Mustache_Autoloader::register();
 $mustache = new Mustache_Engine(array(
     'template_class_prefix' => '__MyTemplates_',
     'cache' => dirname(__FILE__).'/tmp/cache/mustache',
+    'cache_file_mode' => 0666, // Please, configure your umask instead of doing this :)
     'loader' => new Mustache_Loader_FilesystemLoader(dirname(__FILE__).'/views'),
     'partials_loader' => new Mustache_Loader_FilesystemLoader(dirname(__FILE__).'/views/partials'),
     'helpers' => array('i18n' => function($text) {
@@ -115,6 +124,7 @@ $mustache = new Mustache_Engine(array(
         return htmlspecialchars($value, ENT_COMPAT, 'UTF-8');
     },
     'charset' => 'ISO-8859-1',
+    'logger' => new Mustache_StreamLogger('php://stderr'),
 ));
 
 $tpl = $mustache->loadTemplate('foo'); // loads __DIR__.'/views/foo.mustache';
