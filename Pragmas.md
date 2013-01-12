@@ -3,3 +3,5 @@ Mustache pragmas are non-standard extensions to [the Mustache spec](https://gith
 Mustache.php currently implements the following pragmas:
 
  * [[FILTERS pragma]]
+
+_Warning:_ Because pragmas are not yet part of the Mustache spec, they come with a few caveats. They might change or be removed in future releases. They are not supported by some (or all) other flavors of Mustache, so your templates will not be as portable. When they are supported in other libraries, they might be implemented differently.
