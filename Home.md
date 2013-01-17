@@ -138,5 +138,6 @@ Further documentation
  * [[Mustache tags]]
  * [[Dot notation]]
  * [[Variable resolution]]
- * [[Magic Methods]]
+ * [[Magic methods]]
  * [[Pragmas]]
+ * [[Template loading]]
