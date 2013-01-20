@@ -1,6 +1,6 @@
 Mustache is a simple, logic-less template engine.
 
-We call it "logic-less" because there are no `if` statements, `else` clauses, or `for` loops. Instead there are only tags. Some tags are replaced with a value, some nothing, and others a series of values.
+We call it "logic-less" because there are no `if` statements, `else` clauses, or `for` loops. Instead there are only tags. Some tags are replaced with a value, some with nothing, and others with a series of values.
 
 
 Prerequisites
