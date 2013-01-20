@@ -1,4 +1,4 @@
-The `{{%FILTERS}}` pragma enables a handy pipe-notation for filtering values prior to interpolation:
+The `{{% FILTERS }}` pragma enables a handy pipe-notation for filtering values prior to interpolation:
 
 ```html+jinja
 {{ greeting | case.lower }}
