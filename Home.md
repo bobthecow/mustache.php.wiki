@@ -141,3 +141,4 @@ Further documentation
  * [[Magic methods]]
  * [[Pragmas]]
  * [[Template loading]]
+ * [[Framework integration]]
