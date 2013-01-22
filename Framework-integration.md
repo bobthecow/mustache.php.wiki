@@ -1,4 +1,5 @@
  * [Kohana integration](https://github.com/zombor/KOstache)
+ * [Laravel integration](https://github.com/michaelenger/mustacheview)
  * [[PPI integration]]
  * [Silex integration](https://github.com/bobthecow/mustache-silex-provider)
  * [Slim integration](https://github.com/codeguy/Slim-Extras)
