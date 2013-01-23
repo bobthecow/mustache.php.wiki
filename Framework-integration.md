@@ -1,3 +1,4 @@
+ * [Agavi](https://gist.github.com/3789282)
  * [Fuel](http://fuelphp.com/dev-docs/packages/parser/intro.html)
  * [Kohana](https://github.com/zombor/KOstache)
  * [Laravel](https://github.com/michaelenger/mustacheview)
