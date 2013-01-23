@@ -161,6 +161,33 @@ array(
 <b>Willy is awesome.</b>
 ```
 
+A [Lambda Helper](https://github.com/bobthecow/mustache.php/blob/master/src/Mustache/LambdaHelper.php) instance is passed to section lambdas as a second argument, giving them access to a `render` method which will render a string in the current context:
+
+**Template:**
+
+```html+jinja
+{{#embiggened}}
+  {{name}} is awesome.
+{{/embiggened}}
+```
+
+**Data:**
+
+```php
+<?php
+array(
+  'name' => "Willy",
+  'embiggened' => function($text, Mustache_LambdaHelper $helper) {
+    return strtoupper($helper->render($text));
+  }
+);
+```
+
+**Output:**
+
+```
+WILLY IS AWESOME.
+```
 
 ### Non-False Values
 
