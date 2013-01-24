@@ -124,7 +124,7 @@ $mustache = new Mustache_Engine(array(
         return htmlspecialchars($value, ENT_COMPAT, 'UTF-8');
     },
     'charset' => 'ISO-8859-1',
-    'logger' => new Mustache_StreamLogger('php://stderr'),
+    'logger' => new Mustache_Logger_StreamLogger('php://stderr'),
 ));
 
 $tpl = $mustache->loadTemplate('foo'); // loads __DIR__.'/views/foo.mustache';
