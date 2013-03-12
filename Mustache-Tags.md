@@ -1,24 +1,24 @@
-Tags are indicated by the double mustaches. `{{person}}` is a tag, as is `{{#person}}`. In both examples, we'd refer to "person" as the key or tag key. Let's talk about the different types of tags.
+Tags are indicated by the double mustaches. `{{ person }}` is a tag, as is `{{ #person }}`. In both examples, we'd refer to "person" as the key or tag key. Let's talk about the different types of tags.
 
 
 Variables
 ---------
 
-The most basic tag type is the variable. A `{{name}}` tag in a basic template will try to find the `name` key in the current context. If there is no `name` key, nothing will be rendered.
+The most basic tag type is the variable. A `{{ name }}` tag in a basic template will try to find the `name` key in the current context. If there is no `name` key, nothing will be rendered.
 
-All variables are HTML escaped by default. If you want to return unescaped HTML, use the triple mustache: `{{{name}}}`.
+All variables are HTML escaped by default. If you want to return unescaped HTML, use the triple mustache: `{{{ name }}}`.
 
-You can also use `&` to unescape a variable: `{{& name}}`. This may be useful when changing delimiters.
+You can also use `&` to unescape a variable: `{{& name }}`. This may be useful when changing delimiters.
 
 By default a variable "miss" returns an empty string.
 
 **Template:**
 
 ```html+jinja
-* {{name}}
-* {{age}}
-* {{company}}
-* {{{company}}}
+* {{ name }}
+* {{ age }}
+* {{ company }}
+* {{{ company }}}
 ```
 
 **Data:**
@@ -43,7 +43,7 @@ array(
 You can use [[dot notation]] to access the attributes of a variable as well:
 
 ```html+jinja
-{{foo.bar}}
+{{ foo.bar }}
 ```
 
 
@@ -52,7 +52,7 @@ Sections
 
 Sections render blocks of text one or more times, depending on the value of the key in the current context.
 
-A section begins with a pound and ends with a slash. That is, `{{#person}}` begins a "person" section while `{{/person}}` ends it.
+A section begins with a pound and ends with a slash. That is, `{{ #person }}` begins a "person" section while `{{/ person }}` ends it.
 
 The behavior of the section is determined by the value of the key.
 
@@ -73,9 +73,9 @@ If the person key exists and has a value of false or an empty list, the HTML bet
 
 ```html+jinja
 Shown.
-{{#nothin}}
+{{# nothin }}
   Never shown!
-{{/nothin}}
+{{/ nothin }}
 ```
 
 **Data:**
@@ -104,9 +104,9 @@ When the value is a non-empty list, the text in the block will be displayed once
 **Template:**
 
 ```html+jinja
-{{#repo}}
-  <b>{{name}}</b>
-{{/repo}}
+{{# repo }}
+  <b>{{ name }}</b>
+{{/ repo }}
 ```
 
 **Data:**
@@ -132,15 +132,15 @@ array(
 
 ### Lambdas
 
-When the value is [[callable]] — such as an anonymous function — the callable will be invoked and passed the block of text. The text passed is the literal block, unrendered. `{{tags}}` will not have been expanded. In this way you can implement filters or caching. The return value of the lambda will be rendered as if it were the original block.
+When the value is [[callable]] — such as an anonymous function — the callable will be invoked and passed the block of text. The text passed is the literal block, unrendered. `{{ tags }}` will not have been expanded. In this way you can implement filters or caching. The return value of the lambda will be rendered as if it were the original block.
 
 
 **Template:**
 
 ```html+jinja
-{{#wrapped}}
-  {{name}} is awesome.
-{{/wrapped}}
+{{# wrapped }}
+  {{ name }} is awesome.
+{{/ wrapped }}
 ```
 
 **Data:**
@@ -166,9 +166,9 @@ A [Lambda Helper](https://github.com/bobthecow/mustache.php/blob/master/src/Must
 **Template:**
 
 ```html+jinja
-{{#embiggened}}
-  {{name}} is awesome.
-{{/embiggened}}
+{{# embiggened }}
+  {{ name }} is awesome.
+{{/ embiggened }}
 ```
 
 **Data:**
@@ -196,9 +196,9 @@ When the value is non-false but not a list, it will be used as the context for a
 **Template:**
 
 ```html+jinja
-{{#person?}}
-  Hi {{name}}!
-{{/person?}}
+{{# person? }}
+  Hi {{ name }}!
+{{/ person? }}
 ```
 
 **Data:**
@@ -221,16 +221,16 @@ Hi Jon!
 
 ### Implicit iterator
 
-If the value is a non-associative array, Mustache provides an "implicit iterator" to access the current scope. It looks like this: `{{.}}`.
+If the value is a non-associative array, Mustache provides an "implicit iterator" to access the current scope. It looks like this: `{{ . }}`.
 
 Inside a section context, the implicit iterator refers to the current loop value:
 
 **Template:**
 
 ```html+jinja
-{{#colors}}
- * {{.}}
-{{/colors}}
+{{# colors }}
+ * {{ . }}
+{{/ colors }}
 ```
 
 **Data:**
@@ -252,19 +252,19 @@ array('colors' => array('red', 'blue', 'green'));
 Inverted Sections
 -----------------
 
-An inverted section begins with a caret (hat) and ends with a slash. That is, `{{^person}}` begins a "person" inverted section while `{{/person}}` ends it.
+An inverted section begins with a caret (hat) and ends with a slash. That is, `{{^ person }}` begins a "person" inverted section while `{{/ person }}` ends it.
 
 While sections can be used to render text one or more times based on the value of the key, inverted sections may render text once based on the inverse value of the key. That is, they will be rendered if the key doesn't exist, is false, or is an empty list.
 
 **Template:**
 
 ```html+jinja
-{{#repo}}
-  <b>{{name}}</b>
-{{/repo}}
-{{^repo}}
+{{# repo }}
+  <b>{{ name }}</b>
+{{/ repo }}
+{{^ repo }}
   No repos :(
-{{/repo}}
+{{/ repo }}
 ```
 
 **Data:**
@@ -304,7 +304,7 @@ Comments may contain newlines.
 Partials
 --------
 
-Partials begin with a greater than sign, like `{{> box}}`.
+Partials begin with a greater than sign, like `{{> box }}`.
 
 Partials are rendered at runtime (as opposed to compile time), so recursive partials are possible. Just avoid infinite loops.
 
@@ -314,24 +314,24 @@ For example, this template:
 
 ```html+jinja
 <h2>Names</h2>
-{{#names}}
-  {{> user}}
-{{/names}}
+{{# names }}
+  {{> user }}
+{{/ names }}
 ```
 
 ... and `user` partial:
 
 ```html+jinja
-<strong>{{name}}</strong>
+<strong>{{ name }}</strong>
 ```
 
 Can be thought of as a single, expanded template:
 
 ```html+jinja
 <h2>Names</h2>
-{{#names}}
-  <strong>{{name}}</strong>
-{{/names}}
+{{# names }}
+  <strong>{{ name }}</strong>
+{{/ names }}
 ```
 
 
@@ -343,7 +343,7 @@ Set Delimiter tags start with an equal sign and change the tag delimiters from `
 Consider the following contrived example:
 
 ```html+jinja
-* {{default_tags}}
+* {{ default_tags }}
 {{=<% %>=}}
 * <% erb_style_tags %>
 <%={{ }}=%>
