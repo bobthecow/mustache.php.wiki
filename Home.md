@@ -79,7 +79,7 @@ A Mustache template loader instance. Uses a StringLoader if not specified.
 
 ### `partials_loader`
 
-A Mustache loader instance for partials. If none is specified, defaults to a StringLoader for the supplied `partials` option, if present, and falls back to the default `loader`.
+A Mustache loader instance for partials. If none is specified, defaults to an ArrayLoader for the supplied `partials` option, if present, and falls back to the specified template `loader`.
 
 ### `partials`
 
