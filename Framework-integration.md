@@ -8,3 +8,4 @@
  * [Slim](https://github.com/codeguy/Slim-Extras)
  * [Symfony2](https://github.com/bobthecow/BobthecowMustacheBundle)
  * [Yii](https://github.com/Haensel/EMustache)
+ * [Zend Framework 2](https://github.com/widmogrod/zf2-mustache-module)
