@@ -1,4 +1,5 @@
  * [Agavi](https://gist.github.com/3789282)
+ * [CakePHP](https://github.com/electblake/CakePHP-Mustache-Plugin)
  * [Fuel](http://fuelphp.com/dev-docs/packages/parser/intro.html)
  * [Kohana](https://github.com/zombor/KOstache)
  * [Laravel](https://github.com/michaelenger/mustacheview)
