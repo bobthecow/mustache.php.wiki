@@ -87,8 +87,21 @@ $m = new Mustache_Engine(array(
 ```
 
 
+## Available loaders
+
+ * [Array Loader](https://github.com/bobthecow/mustache.php/blob/master/src/Mustache/Loader/ArrayLoader.php) — ...
+
+ * [Cascading Loader](https://github.com/bobthecow/mustache.php/blob/master/src/Mustache/Loader/CascadingLoader.php) — ...
+
+ * [Filesystem Loader](https://github.com/bobthecow/mustache.php/blob/master/src/Mustache/Loader/FilesystemLoader.php) — ...
+
+ * [Inline Loader](https://github.com/bobthecow/mustache.php/blob/master/src/Mustache/Loader/InlineLoader.php) — ...
+
+ * [String Loader](https://github.com/bobthecow/mustache.php/blob/master/src/Mustache/Loader/StringLoader.php) — ...
+
+
 ## Advanced use
 
-While the String Loader and Filesystem Loader are great for almost every use case, you can create your own Mustache Loader that gets your template from *anywhere*. Just implement [the `Mustache_Loader` interface](https://github.com/bobthecow/mustache.php/blob/master/src/Mustache/Loader.php) and pass your custom loader to the `Mustache_Engine`.
+While the default Loader classes are great for almost every use case, you can create your own Mustache Loader that gets your template from *anywhere*. Just implement [the `Mustache_Loader` interface](https://github.com/bobthecow/mustache.php/blob/master/src/Mustache/Loader.php) and pass your custom loader to the `Mustache_Engine`.
 
 This is an ideal place to hook in your project or framework's template loading logic. For example, the BobthecowMustacheBundle for Symfony [uses a Symfony-compatible template loader](https://github.com/bobthecow/BobthecowMustacheBundle/blob/master/Loader/FilesystemLoader.php).
