@@ -89,15 +89,132 @@ $m = new Mustache_Engine(array(
 
 ## Available loaders
 
- * [Array Loader](https://github.com/bobthecow/mustache.php/blob/master/src/Mustache/Loader/ArrayLoader.php) — ...
+### [Array Loader][array-loader]
 
- * [Cascading Loader](https://github.com/bobthecow/mustache.php/blob/master/src/Mustache/Loader/CascadingLoader.php) — ...
+An Array Loader instance loads Mustache Template source by name from an initial array:
 
- * [Filesystem Loader](https://github.com/bobthecow/mustache.php/blob/master/src/Mustache/Loader/FilesystemLoader.php) — ...
+```php
+<?php
 
- * [Inline Loader](https://github.com/bobthecow/mustache.php/blob/master/src/Mustache/Loader/InlineLoader.php) — ...
+$loader = new ArrayLoader(
+    'foo' => '{{ bar }}',
+    'baz' => 'Hey {{ qux }}!'
+);
 
- * [String Loader](https://github.com/bobthecow/mustache.php/blob/master/src/Mustache/Loader/StringLoader.php) — ...
+$tpl = $loader->load('foo'); // '{{ bar }}'
+```
+
+The Array Loader is used internally as a partials loader by Mustache_Engine instance when an array of partials is set. It can also be used as a quick-and-dirty Template loader.
+
+
+### [Filesystem Loader][filesystem-loader]
+
+A Filesystem Loader instance loads Mustache Template source from the filesystem by name:
+
+```php
+<?php
+
+$loader = new Mustache_Loader_FilesystemLoader(dirname(__FILE__).'/views');
+$tpl = $loader->load('foo'); // equivalent to `file_get_contents(dirname(__FILE__).'/views/foo.mustache');
+```
+
+This is probably the most useful Mustache Loader implementation. It can be used for partials and normal Templates:
+
+```php
+<?php
+
+$m = new Mustache(array(
+     'loader'          => new Mustache_Loader_FilesystemLoader(dirname(__FILE__).'/views'),
+     'partials_loader' => new Mustache_Loader_FilesystemLoader(dirname(__FILE__).'/views/partials'),
+));
+```
+
+
+### [Inline Loader][inline-loader]
+
+With the Inline Loader, templates can be defined at the end of any PHP source
+file:
+
+```php
+<?php
+
+$loader  = new Mustache_Loader_InlineLoader(__FILE__, __COMPILER_HALT_OFFSET__);
+$hello   = $loader->load('hello');
+$goodbye = $loader->load('goodbye');
+
+__halt_compiler();
+
+@@ hello
+Hello, {{ planet }}!
+
+@@ goodbye
+Goodbye, cruel {{ planet }}
+```
+
+Templates are deliniated by lines containing only `@@ name`.
+
+The Inline Loader is well-suited to micro-frameworks such as Silex:
+
+```php
+<?php
+
+$app->register(new MustacheServiceProvider, array(
+    'mustache.loader' => new Mustache_Loader_InlineLoader(__FILE__, __COMPILER_HALT_OFFSET__)
+));
+
+$app->get('/{name}', function() use ($app) {
+    return $app['mustache']->render('hello', compact('name'));
+})
+->value('name', 'world');
+
+__halt_compiler();
+
+@@ hello
+Hello, {{ name }}!
+```
+
+
+### [Cascading Loader][cascading-loader]
+
+The Cascading Loader is a meta-Loader which delegates to other Loader instances. It is initialized with an array of loaders:
+
+```php
+<?php
+
+$loader = new Mustache_Loader_CascadingLoader(array(
+    new Mustache_Loader_InlineLoader(__FILE__, __COMPILER_HALT_OFFSET__),
+    new Mustache_Loader_FilesystemLoader(__DIR__.'/templates')
+));
+```
+
+
+### [String Loader][string-loader]
+
+A String Loader is essentially a noop. It simply passes the 'name' argument straight through:
+
+```php
+<?php
+
+$loader = new StringLoader;
+$tpl = $loader->load('{{ foo }}'); // '{{ foo }}'
+```
+
+This is the default Template Loader instance used by Mustache:
+
+```php
+<?php
+
+$m = new Mustache;
+$tpl = $m->loadTemplate('{{ foo }}');
+echo $tpl->render(array('foo' => 'bar')); // "bar"
+```
+
+
+ [array-loader]:      https://github.com/bobthecow/mustache.php/blob/master/src/Mustache/Loader/ArrayLoader.php
+ [filesystem-loader]: https://github.com/bobthecow/mustache.php/blob/master/src/Mustache/Loader/FilesystemLoader.php
+ [inline-loader]:     https://github.com/bobthecow/mustache.php/blob/master/src/Mustache/Loader/InlineLoader.php
+ [cascading-loader]:  https://github.com/bobthecow/mustache.php/blob/master/src/Mustache/Loader/CascadingLoader.php
+ [string-loader]:     https://github.com/bobthecow/mustache.php/blob/master/src/Mustache/Loader/StringLoader.php
 
 
 ## Advanced use
