@@ -101,6 +101,12 @@ Character set for `htmlspecialchars`. Defaults to `UTF-8`.
 
 A Mustache logger instance. No logging will occur unless this is set. Using a [PSR-3 compatible](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-3-logger-interface.md) logging library—such as [Monolog](https://github.com/Seldaek/monolog)—is highly recommended. A simple stream logger implementation is available as well.
 
+### `strict_callables`
+
+Only treat Closure instances and invokable classes as callable. If true, values like `array('ClassName', 'methodName')` and `array($classInstance, 'methodName')`, which are traditionally "callable" in PHP, are not called to resolve variables for interpolation or section contexts. This helps protect against arbitrary code execution when user input is passed directly into the template.
+
+This currently defaults to false, but will default to true in v3.0.
+
 
 Using all these options
 -----------------------
@@ -125,6 +131,7 @@ $mustache = new Mustache_Engine(array(
     },
     'charset' => 'ISO-8859-1',
     'logger' => new Mustache_Logger_StreamLogger('php://stderr'),
+    'strict_callables' => true,
 ));
 
 $tpl = $mustache->loadTemplate('foo'); // loads __DIR__.'/views/foo.mustache';
