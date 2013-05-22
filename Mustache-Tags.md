@@ -1,4 +1,4 @@
-Tags are indicated by the double mustaches. `{{ person }}` is a tag, as is `{{ #person }}`. In both examples, we'd refer to "person" as the key or tag key. Let's talk about the different types of tags.
+Tags are indicated by the double mustaches. `{{ person }}` is a tag, as is `{{# person }}`. In both examples, we'd refer to "person" as the key or tag key. Let's talk about the different types of tags.
 
 
 Variables
@@ -52,7 +52,7 @@ Sections
 
 Sections render blocks of text one or more times, depending on the value of the key in the current context.
 
-A section begins with a pound and ends with a slash. That is, `{{ #person }}` begins a "person" section while `{{/ person }}` ends it.
+A section begins with a pound and ends with a slash. That is, `{{# person }}` begins a "person" section while `{{/ person }}` ends it.
 
 The behavior of the section is determined by the value of the key.
 
