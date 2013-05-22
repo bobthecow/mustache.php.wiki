@@ -20,7 +20,7 @@ array(
 and this template:
 
 ```html+jinja
-{{#foo}}{{#bar}}{{baz}}{{/bar}}{{/foo}}
+{{# foo }}{{# bar }}{{ baz }}{{/ bar }}{{/ foo }}
 ```
 
 Mustache will render "qux".
