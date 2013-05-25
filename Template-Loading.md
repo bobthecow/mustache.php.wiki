@@ -50,7 +50,7 @@ If you supply a template loader to Mustache Engine, it will find partials using 
 <?php
 
 $m = new Mustache_Engine(array(
-    'loader' => Mustache_Loader_FilesystemLoader(dirname(__FILE__).'/views'),
+    'loader' => new Mustache_Loader_FilesystemLoader(dirname(__FILE__).'/views'),
 ));
 
 // `{{> foo }}` would look for a partial in `views/foo.mustache`
