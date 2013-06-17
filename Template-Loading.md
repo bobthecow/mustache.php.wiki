@@ -123,7 +123,7 @@ This is probably the most useful Mustache Loader implementation. It can be used 
 ```php
 <?php
 
-$m = new Mustache(array(
+$m = new Mustache_Engine(array(
      'loader'          => new Mustache_Loader_FilesystemLoader(dirname(__FILE__).'/views'),
      'partials_loader' => new Mustache_Loader_FilesystemLoader(dirname(__FILE__).'/views/partials'),
 ));
@@ -208,7 +208,7 @@ This is the default Template Loader instance used by Mustache:
 ```php
 <?php
 
-$m = new Mustache;
+$m = new Mustache_Engine;
 $tpl = $m->loadTemplate('{{ foo }}');
 echo $tpl->render(array('foo' => 'bar')); // "bar"
 ```
