@@ -1,5 +1,5 @@
  * [Agavi](https://gist.github.com/3789282)
- * [CakePHP](https://github.com/electblake/CakePHP-Mustache-Plugin)
+ * CakePHP [(1)](https://github.com/electblake/CakePHP-Mustache-Plugin) [(2)](https://github.com/Dismounted/MustacheCake)
  * [Flight](https://github.com/xmeltrut/WingCommander)
  * [Fuel](http://fuelphp.com/dev-docs/packages/parser/intro.html)
  * [Kohana](https://github.com/zombor/KOstache)
