@@ -23,6 +23,19 @@ $m = new Mustache_Engine(array(
 $m->render('hello_world', array('planet' => 'world'));
 ```
 
+By default, Mustache_Loader_FilesystemLoader appends a .mustache extension to the template you're attempting to load.  You can configure the extension by passing an options array to the method.
+
+```php
+<?php
+
+//use .html instead of .mustache for default template extension
+$options =  array('extension' => '.html');
+
+$m = new Mustache_Engine(array(
+    'loader' => new Mustache_Loader_FilesystemLoader(dirname(__FILE__) . '/views', $options),
+));
+
+```
 
 ## Partials loading
 
