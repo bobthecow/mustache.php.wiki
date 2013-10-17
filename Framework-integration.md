@@ -3,7 +3,7 @@
  * [Flight](https://github.com/xmeltrut/WingCommander)
  * [Fuel](http://fuelphp.com/dev-docs/packages/parser/intro.html)
  * [Kohana](https://github.com/zombor/KOstache)
- * [Laravel](https://github.com/michaelenger/mustacheview)
+ * Laravel [(3)](https://github.com/michaelenger/mustacheview) [(4)](https://github.com/conarwelsh/mustache-l4)
  * [[PPI]]
  * [Silex](https://github.com/bobthecow/mustache-silex-provider)
  * [Slim](https://github.com/codeguy/Slim-Extras)
