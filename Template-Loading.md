@@ -5,7 +5,7 @@ By default, `Mustache_Engine::loadTemplate` and `Mustache_Engine::render` calls 
 
 $m = new Mustache_Engine;
 
-$m->render('Hello, {{ planet }}!', array('planet' => 'world')); // Hello, world!
+echo $m->render('Hello, {{ planet }}!', array('planet' => 'world')); // Hello, world!
 ```
 
 You could load your template from the filesystem with a `file_get_contents` call, or load it from a database, or code it directly in your source as a string. While this is okay for trivial templates, it gets old really fast. To allow more advanced template lookups, Mustache supports template loaders.
@@ -20,7 +20,7 @@ $m = new Mustache_Engine(array(
 ));
 
 // loads template from `views/hello_world.mustache` and renders it.
-$m->render('hello_world', array('planet' => 'world'));
+echo $m->render('hello_world', array('planet' => 'world'));
 ```
 
 By default, the Filesystem Loader appends a `.mustache` extension to the template you're attempting to load.  You can configure the extension by passing an options array to the method.
@@ -52,7 +52,7 @@ $m = new Mustache_Engine(array(
 ));
 
 // loads the partial from our partials array:
-$m->render('{{> foo }} ... {{> bar }}', array('foo' => 'FOO', 'bar' => 'BAR'));
+echo $m->render('{{> foo }} ... {{> bar }}', array('foo' => 'FOO', 'bar' => 'BAR'));
 ```
 
 Like the String Loader used for normal templates, passing a partials array can get old really fast in all but the most trivial use cases.
