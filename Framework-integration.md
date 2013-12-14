@@ -1,10 +1,12 @@
  * [Agavi](https://gist.github.com/3789282)
  * CakePHP [(1)](https://github.com/electblake/CakePHP-Mustache-Plugin) [(2)](https://github.com/Dismounted/MustacheCake)
+ * [Dispatch](http://noodlehaus.github.io/dispatch-mustache/)
  * [Flight](https://github.com/xmeltrut/WingCommander)
  * [Fuel](http://fuelphp.com/dev-docs/packages/parser/intro.html)
  * [Kohana](https://github.com/zombor/KOstache)
  * Laravel [(3)](https://github.com/michaelenger/mustacheview) [(4)](https://github.com/conarwelsh/mustache-l4)
- * [[PPI]]
+ * [Lithium](https://github.com/bruensicke/li3_mustache)
+ * [PPI](https://github.com/ppi/ppi-mustache-module)
  * [Silex](https://github.com/bobthecow/mustache-silex-provider)
  * [Slim](https://github.com/codeguy/Slim-Extras)
  * [Symfony2](https://github.com/bobthecow/BobthecowMustacheBundle)
