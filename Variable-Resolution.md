@@ -56,6 +56,8 @@ For example, when resolving `{{#foo}}{{bar}}{{/foo}}`, Mustache follows this pat
     * If `foo` is an object:
        * If `bar` is a valid method, return `$foo->bar()`.
        * If `bar` is a valid property, return `$foo->bar`.
+       * If `foo` implements ArrayAccess:
+          * If `bar` isset, return `$foo['bar']`.
  2. If `bar` has not been found, check the next higher scope for `bar` — continuing until it reaches the global scope.
  3. If no scope contains a valid value for `bar`, return an empty string.
 
@@ -68,5 +70,7 @@ Note that the resolution for [[dot notation]] differs somewhat. When resolving `
     * If `foo` is an object:
        * If `bar` is a valid method, return `$foo->bar()`.
        * If `bar` is a valid property, return `$foo->bar`.
+       * If `foo` implements ArrayAccess:
+          * If `bar` isset, return `$foo['bar']`.
  3. Following the same pattern, find `baz` in the elements, properties and methods of `bar`.
  4. If at any point in this process a valid element, method or property is not found, return an empty string.
