@@ -67,11 +67,15 @@ The class prefix for compiled templates. Defaults to `__Mustache_`.
 
 ### `cache`
 
-A cache directory for compiled templates. Mustache will not cache templates unless this is set.
+A Mustache Cache instance or cache directory for compiled templates. Mustache will not cache templates unless this is set.
 
 ### `cache_file_mode`
 
 Override default permissions for cache files. Defaults to using the system-defined umask. It is *strongly* recommended that you configure your umask properly rather than overriding permissions here.
+
+### `cache_lambda_templates`
+
+Enable template caching for lambda sections. This is generally not recommended, as lambda sections are often too dynamic to benefit from caching.
 
 ### `loader`
 
@@ -92,6 +96,10 @@ An array of 'helpers'. Helpers can be global variables or objects, closures (e.g
 ### `escape`
 
 An 'escape' callback, responsible for escaping double-mustache variables. Defaults to `htmlspecialchars`.
+
+### `entity_flags`
+
+The type argument for `htmlspecialchars`. Defaults to `ENT_COMPAT`, but you may prefer `ENT_QUOTES`.
 
 ### `charset`
 
@@ -121,6 +129,7 @@ $mustache = new Mustache_Engine(array(
     'template_class_prefix' => '__MyTemplates_',
     'cache' => dirname(__FILE__).'/tmp/cache/mustache',
     'cache_file_mode' => 0666, // Please, configure your umask instead of doing this :)
+    'cache_lambda_templates' => true,
     'loader' => new Mustache_Loader_FilesystemLoader(dirname(__FILE__).'/views'),
     'partials_loader' => new Mustache_Loader_FilesystemLoader(dirname(__FILE__).'/views/partials'),
     'helpers' => array('i18n' => function($text) {
