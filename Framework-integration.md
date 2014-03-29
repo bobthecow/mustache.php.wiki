@@ -6,6 +6,7 @@
  * [Kohana](https://github.com/zombor/KOstache)
  * Laravel [(3)](https://github.com/michaelenger/mustacheview) [(4)](https://github.com/conarwelsh/mustache-l4)
  * [Lithium](https://github.com/bruensicke/li3_mustache)
+ * [Phalcon](https://github.com/phalcon/incubator/tree/master/Library/Phalcon/Mvc/View/Engine)
  * [PPI](https://github.com/ppi/ppi-mustache-module)
  * [Silex](https://github.com/bobthecow/mustache-silex-provider)
  * [Slim](https://github.com/Dearon/Slim-Mustache)
