@@ -19,7 +19,7 @@ Installation
 ```json
 {
     "require": {
-        "mustache/mustache": "~2.1"
+        "mustache/mustache": "~2.5"
     }
 }
 ```
