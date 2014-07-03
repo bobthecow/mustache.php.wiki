@@ -28,10 +28,10 @@ require 'vendor/autoload.php';
 
 $m = new Mustache_Engine(array(
   'partials' => array(
-    'parent' => '{{%BLOCKS}}{{$planet}}planet{{/planet}}'
+    'parent' => '{{%BLOCKS}}Hello {{$planet}}planet{{/planet}}'
   ),
 ));
-echo $m->render('{{%BLOCKS}}Hello {{<parent}}{{$planet}}World!{{/planet}}{{/parent}}', array('planet' => 'World!'));
+echo $m->render('{{%BLOCKS}}{{<parent}}{{$planet}}World!{{/planet}}{{/parent}}', array());
 ```
 
 This returns:
