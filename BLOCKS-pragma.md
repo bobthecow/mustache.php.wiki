@@ -78,11 +78,11 @@ Let's take a look at a content template that inherits from a layout template.
         <h1>Welcome to My Awesome Site</h1>
       {{/ header }}
     </header>
-    <section id="content">
+    <div id="content">
       {{$ content }}
         <p>Hello, World!</p>
       {{/ content }}
-    </section>
+    </div>
     {{$ scripts }}
       <script src="/assets/js/default.js"></script>
     {{/ scripts }}
