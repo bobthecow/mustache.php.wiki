@@ -4,11 +4,10 @@ Mustache pragmas are non-standard extensions to [the Mustache spec](https://gith
 ### Mustache.php currently implements the following pragmas:
 
  * [[FILTERS pragma]]
-
+ * [[BLOCKS pragma]]
 
 ### The following pragmas have been proposed for future versions:
 
- * [BLOCKS pragma](https://github.com/bobthecow/mustache.php/pull/130)
  * [ANCHORED-DOT pragma](https://github.com/bobthecow/mustache.php/pull/129) (it prolly won't be called that)
 
 
