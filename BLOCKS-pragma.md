@@ -31,6 +31,7 @@ $m = new Mustache_Engine(array(
     'parent' => '{{%BLOCKS}}Hello {{$planet}}planet{{/planet}}'
   ),
 ));
+
 echo $m->render('{{%BLOCKS}}{{<parent}}{{$planet}}World!{{/planet}}{{/parent}}', array());
 ```
 
@@ -38,6 +39,19 @@ This returns:
 
 ```
 Hello world!
+```
+
+If you know you are going to be using the BLOCKS pragma throughout your entire application you can also enable globally when constructing the Mustache_Engine:
+
+```php
+$m = new Mustache_Engine(array(
+  'pragmas' => [Mustache_Engine::PRAGMA_FILTERS],
+  'partials' => array(
+    'parent' => '{{%BLOCKS}}Hello {{$planet}}planet{{/planet}}'
+  ),
+));
+
+echo $m->render('{{<parent}}{{$planet}}World!{{/planet}}{{/parent}}', array());
 ```
 
 # Deep Dive
