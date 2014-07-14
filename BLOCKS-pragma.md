@@ -45,9 +45,9 @@ If you know you are going to be using the BLOCKS pragma throughout your entire a
 
 ```php
 $m = new Mustache_Engine(array(
-  'pragmas' => [Mustache_Engine::PRAGMA_FILTERS],
+  'pragmas' => [Mustache_Engine::PRAGMA_BLOCKS],
   'partials' => array(
-    'parent' => '{{%BLOCKS}}Hello {{$planet}}planet{{/planet}}'
+    'parent' => 'Hello {{$planet}}planet{{/planet}}'
   ),
 ));
 
