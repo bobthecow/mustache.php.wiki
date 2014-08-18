@@ -76,7 +76,7 @@ overloaded term.
 
 Let's take a look at a content template that inherits from a layout template.
 
-```html
+```html+jinja
 <!-- layout.mustache -->
 {{% BLOCKS }}
 <!DOCTYPE html>
@@ -105,7 +105,7 @@ Let's take a look at a content template that inherits from a layout template.
 </html>
 ```
 
-```html
+```html+jinja
 <!-- article.mustache -->
 {{% BLOCKS }}
 {{< layout }}
@@ -139,7 +139,7 @@ Rendering article.mustache with this context:
 
 would result in this rendered output:
 
-```html
+```html+jinja
 <!-- layout.mustache -->
 <!DOCTYPE html>
 <html>
