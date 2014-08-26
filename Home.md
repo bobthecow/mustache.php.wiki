@@ -115,6 +115,9 @@ Only treat Closure instances and invokable classes as callable. If true, values 
 
 This currently defaults to false, but will default to true in v3.0.
 
+### `pragmas`
+
+Enable pragmas across all templates, regardless of the presence of pragma tags in the individual templates.
 
 Using all these options
 -----------------------
@@ -141,6 +144,7 @@ $mustache = new Mustache_Engine(array(
     'charset' => 'ISO-8859-1',
     'logger' => new Mustache_Logger_StreamLogger('php://stderr'),
     'strict_callables' => true,
+    'pragmas' => [Mustache_Engine::PRAGMA_FILTERS],
 ));
 
 $tpl = $mustache->loadTemplate('foo'); // loads __DIR__.'/views/foo.mustache';
