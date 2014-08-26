@@ -1,23 +1,16 @@
 # Getting started with the BLOCKS pragma
 
-In your `composer.json` add something like this so that we pull in a branch of
-Mustache.php that contains the BLOCKS pragma.
+Make sure you're using Mustache.php v2.7.0 or higher, so that you can use the BLOCKS pragma.
 
 ```json
 {
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/bobthecow/mustache.php"
-        }
-    ],
     "require": {
-          "mustache/mustache": "dev-feature/pragma-blocks"
+          "mustache/mustache": "~2.7"
     }
 }
 ```
 
-Install the package with `composer install`.
+Install the package with `composer install` or `composer update`.
 
 Let's adapt the hello world example from the repo README to use blocks.
 
