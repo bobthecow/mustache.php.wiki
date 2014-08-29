@@ -212,7 +212,7 @@ A String Loader is essentially a noop. It simply passes the 'name' argument stra
 ```php
 <?php
 
-$loader = new StringLoader;
+$loader = new Mustache_Loader_StringLoader;
 $tpl = $loader->load('{{ foo }}'); // '{{ foo }}'
 ```
 
