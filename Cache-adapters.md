@@ -1,0 +1,1 @@
+ * [WordPress Object cache](https://github.com/khromov/mustache-wordpress-cache)
