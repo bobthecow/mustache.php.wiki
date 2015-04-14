@@ -158,7 +158,7 @@ would result in this rendered output:
 
 ## Caveats
 
-Many tokens are not allowed inside the parent (`{{< }}`) tags including sections
+Many tokens are not allowed directly inside the parent (`{{< }}`) tags including sections
 (`{{# }}`), inverted sections (`{{^ }}`), partials (`{{> }}`) and tokenizer
 directives (`{{= }}`). For example, all of the following templates will result
 in compiler errors:
