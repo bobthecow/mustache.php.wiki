@@ -5,7 +5,7 @@
  * [Flight](https://github.com/xmeltrut/WingCommander)
  * [Fuel](http://fuelphp.com/dev-docs/packages/parser/intro.html)
  * [Kohana](https://github.com/zombor/KOstache)
- * Laravel [(3)](https://github.com/michaelenger/mustacheview) [(4)](https://github.com/conarwelsh/mustache-l4)
+ * Laravel [(3)](https://github.com/michaelenger/mustacheview) [(4)](https://github.com/conarwelsh/mustache-l4) [(5)](https://github.com/brightmachine/laratash)
  * [Lithium](https://github.com/bruensicke/li3_mustache)
  * [Phalcon](https://github.com/phalcon/incubator/tree/master/Library/Phalcon/Mvc/View/Engine)
  * [PPI](https://github.com/ppi/ppi-mustache-module)
