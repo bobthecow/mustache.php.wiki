@@ -1,6 +1,8 @@
  * [Agavi](https://gist.github.com/3789282)
  * [Aura](https://github.com/friendsofaura/FOA.Responder_Bundle)
- * CakePHP: [(CakePHP-Mustache-Plugin)](https://github.com/electblake/CakePHP-Mustache-Plugin), [(MustacheCake)](https://github.com/Dismounted/MustacheCake)
+ * CakePHP: [(CakePHP-Mustache-Plugin)](https://github.com/electblake/CakePHP-Mustache-Plugin), 
+[(MustacheCake)](https://github.com/Dismounted/MustacheCake)
+ * [CodeIgniter](http://www.codeigniter.com/): [CodeIgniter Mustache implemented Library](https://github.com/vrkansagara/CodeIgniterMustache)
  * [Dispatch](http://noodlehaus.github.io/dispatch-mustache/)
  * [Flight](https://github.com/xmeltrut/WingCommander)
  * [Fuel](http://fuelphp.com/dev-docs/packages/parser/intro.html)
