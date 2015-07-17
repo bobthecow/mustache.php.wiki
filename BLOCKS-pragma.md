@@ -25,7 +25,7 @@ $m = new Mustache_Engine(array(
   ),
 ));
 
-echo $m->render('{{% BLOCKS }}{{< parent }}{{$ planet }}World!{{/ planet }}{{/ parent }}', array());
+echo $m->render('{{% BLOCKS }}{{< parent }}{{$ planet }}world!{{/ planet }}{{/ parent }}', array());
 ```
 
 This returns:
