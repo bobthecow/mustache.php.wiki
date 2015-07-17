@@ -19,13 +19,13 @@ Let's adapt the hello world example from the repo README to use blocks.
 
 require 'vendor/autoload.php';
 
-$m = new Mustache_Engine(array(
-  'partials' => array(
+$m = new Mustache_Engine([
+  'partials' => [
     'parent' => '{{% BLOCKS }}Hello {{$ planet }}planet{{/ planet }}'
-  ),
-));
+  ],
+]);
 
-echo $m->render('{{% BLOCKS }}{{< parent }}{{$ planet }}world!{{/ planet }}{{/ parent }}', array());
+echo $m->render('{{% BLOCKS }}{{< parent }}{{$ planet }}world!{{/ planet }}{{/ parent }}', []);
 ```
 
 This returns:
@@ -38,14 +38,14 @@ If you know you are going to be using the BLOCKS pragma throughout your entire
 application you can also enable globally when constructing the `Mustache_Engine`:
 
 ```php
-$m = new Mustache_Engine(array(
-  'pragmas' => array(Mustache_Engine::PRAGMA_BLOCKS),
-  'partials' => array(
+$m = new Mustache_Engine([
+  'pragmas' => [Mustache_Engine::PRAGMA_BLOCKS],
+  'partials' => [
     'parent' => 'Hello {{$ planet }}planet{{/ planet }}'
-  ),
-));
+  ],
+]);
 
-echo $m->render('{{< parent }}{{$ planet }}World!{{/ planet }}{{/ parent }}', array());
+echo $m->render('{{< parent }}{{$ planet }}World!{{/ planet }}{{/ parent }}', []);
 ```
 
 # Deep Dive
