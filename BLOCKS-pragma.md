@@ -39,7 +39,7 @@ application you can also enable globally when constructing the `Mustache_Engine`
 
 ```php
 $m = new Mustache_Engine(array(
-  'pragmas' => [Mustache_Engine::PRAGMA_BLOCKS],
+  'pragmas' => array(Mustache_Engine::PRAGMA_BLOCKS),
   'partials' => array(
     'parent' => 'Hello {{$ planet }}planet{{/ planet }}'
   ),
