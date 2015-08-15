@@ -1,4 +1,4 @@
-The `{{%ANCHORED-DOT}}` pragma enables anchoring tags to the top of the context stack. Just like `{{ . }}` resolves to the top of the context, `{{ .name }}` resolves to a property or method called `name` on the value at the top of the context stack.
+The `{{% ANCHORED-DOT }}` pragma enables anchoring tags to the top of the context stack. Just like `{{ . }}` resolves to the top of the context, `{{ .name }}` resolves to a property or method called `name` on the value at the top of the context stack.
 
 If your rendering context looks like this:
 
@@ -20,13 +20,13 @@ If your rendering context looks like this:
 <ul>
   {{# links }}
     <li>
-      <a href="{{ href }}">{{ title }}{{^ title }}{{ link }}{{/ title }}</a>
+      <a href="{{ href }}">{{ title }}{{^ title }}{{ href }}{{/ title }}</a>
     </li>
   {{/ links }}
 </ul>
 ```
 
-But this wouldn't do what you'd expect. Rendering `{{ link }}` as a fallback for a missing title would never work, because Mustache would look up the context stack until it found a suitable `title` property to use. So our example would render as:
+But this wouldn't do what you'd expect. Rendering `{{ href }}` as a fallback for a missing title would never work, because Mustache would look up the context stack until it found a suitable `title` property to use. So our example would render as:
 
 ```html
 <h1>Mustache links</h1>
@@ -53,7 +53,7 @@ This template, however, renders exactly as you'd expect:
 <ul>
   {{# links }}
     <li>
-      <a href="{{ href }}">{{ .title }}{{^ .title }}{{ link }}{{/ .title }}</a>
+      <a href="{{ href }}">{{ .title }}{{^ .title }}{{ href }}{{/ .title }}</a>
     </li>
   {{/ links }}
 </ul>
