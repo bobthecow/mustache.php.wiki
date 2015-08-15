@@ -5,9 +5,9 @@ Mustache pragmas are non-standard extensions to [the Mustache spec](https://gith
 
  * [[FILTERS pragma]]
  * [[BLOCKS pragma]]
- * [ANCHORED-DOT pragma](https://github.com/bobthecow/mustache.php/pull/129)
+ * [[ANCHORED-DOT pragma]]
 
 
-### Warning:
+### Warning
 
 Because pragmas are not yet part of the Mustache spec, they come with a few caveats. They might change or be removed in future releases. They are not supported by some (or all) other flavors of Mustache, so your templates will not be as portable. When they are supported in other libraries, they might be implemented differently.
