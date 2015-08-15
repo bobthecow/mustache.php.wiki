@@ -5,10 +5,7 @@ Mustache pragmas are non-standard extensions to [the Mustache spec](https://gith
 
  * [[FILTERS pragma]]
  * [[BLOCKS pragma]]
-
-### The following pragmas have been proposed for future versions:
-
- * [ANCHORED-DOT pragma](https://github.com/bobthecow/mustache.php/pull/129) (it prolly won't be called that)
+ * [ANCHORED-DOT pragma](https://github.com/bobthecow/mustache.php/pull/129)
 
 
 ### Warning:
