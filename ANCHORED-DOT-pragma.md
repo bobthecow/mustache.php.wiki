@@ -43,7 +43,7 @@ But this wouldn't do what you'd expect. Rendering `{{ href }}` as a fallback for
 </ul>
 ```
 
-Without the `{{%ANCHORED-DOT}}` pragma, each link in the data we pass to our template has to have an empty `title` value to prevent a context stack lookup.
+Without the `{{% ANCHORED-DOT }}` pragma, each link in the data we pass to our template has to have an empty `title` value to prevent a context stack lookup.
 
 This template, however, renders exactly as you'd expect:
 
