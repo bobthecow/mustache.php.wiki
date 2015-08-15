@@ -171,30 +171,6 @@ in compiler errors:
 
 `{{< foo }}{{=<% %>=}}<%={{ }}=%>{{/ foo }}` 
 
-Blocks are currently implemented in the compiler to be strictly evaluated while
-other implementations have chosen lazy evaluation. This means that some features
-available in other implementations are not available in Mustache.php. For
-example, a template like this:
-
-```html+jinja
-{{< parent }}{{$ value }}<{{ . }}>{{/ value }}{{/ parent }}
-```
-
-…with a parent template that looks like this:
-
-```html+jinja
-{{# items }}{{$ value }}ignored{{/ value }}{{/ items }}
-```
-
-…and this context:
-
-```
-items => [1, 2, 3]
-```
-
-…in some implementations would render `<1><2><3>` but Mustache.php would render
-`<1><1><1>`.
-
 ## More Information
 
 Extensive template inheritance tests are available
