@@ -79,11 +79,11 @@ Enable template caching for lambda sections. This is generally not recommended, 
 
 ### `loader`
 
-A Mustache template loader instance. Uses a StringLoader if not specified.
+A Mustache [template loader instance](https://github.com/bobthecow/mustache.php/wiki/Template-Loading). Uses a [StringLoader](https://github.com/bobthecow/mustache.php/wiki/Template-Loading#string-loader) if not specified.
 
 ### `partials_loader`
 
-A Mustache loader instance for partials. If none is specified, defaults to an ArrayLoader for the supplied `partials` option, if present, and falls back to the specified template `loader`.
+A Mustache loader instance for partials. If none is specified, defaults to an [ArrayLoader](https://github.com/bobthecow/mustache.php/wiki/Template-Loading#array-loader) for the supplied `partials` option, if present, and falls back to the specified template `loader`.
 
 ### `partials`
 
