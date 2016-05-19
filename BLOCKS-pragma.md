@@ -109,9 +109,9 @@ Let's take a look at a content template that inherits from a layout template.
       <link rel="stylesheet" href="/assets/css/article.css">
 {{/ stylesheets }}
 
-{{$ content}}
-<p>{{ article.body}}</p>
-{{/ content}}
+{{$ content }}
+<p>{{ article.body }}</p>
+{{/ content }}
 
 {{$ scripts }}
       <script src="/assets/js/default.js"></script>
