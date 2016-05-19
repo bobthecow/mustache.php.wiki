@@ -143,9 +143,7 @@ would result in this rendered output:
   </head>
   <body>
     <header>
-      {{$ header }}
-        <h1>Welcome to My Awesome Site</h1>
-      {{/ header }}
+      <h1>Welcome to My Awesome Site</h1>
     </header>
     <section id="content">
       <p>First do x, then do y, then do z.</p>
