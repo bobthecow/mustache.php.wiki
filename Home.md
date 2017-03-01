@@ -6,7 +6,7 @@ We call it "logic-less" because there are no `if` statements, `else` clauses, or
 Prerequisites
 -------------
 
-Mustache.php requires at least **PHP 5.2.x** to run, but [works great in 5.3, 5.4, 5.5, 5.6, 7.0 and HHVM, too!](https://travis-ci.org/bobthecow/mustache.php).
+Mustache.php requires at least **PHP 5.2.x** to run, but [works great in 5.3, 5.4, 5.5, 5.6, 7.0, 7.1 and HHVM, too!](https://travis-ci.org/bobthecow/mustache.php).
 
 The test suite requires at least **PHPUnit 3.5**.
 
