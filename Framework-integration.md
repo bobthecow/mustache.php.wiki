@@ -12,6 +12,7 @@
  * [PPI](https://github.com/ppi/ppi-mustache-module)
  * [Silex](https://github.com/bobthecow/mustache-silex-provider)
  * [Slim](https://github.com/Dearon/Slim-Mustache)
+ * [Slim 3](https://github.com/andrewslince/slim3-mustache-view)
  * [Symfony2](https://github.com/bobthecow/BobthecowMustacheBundle)
  * [Yii](https://github.com/Haensel/EMustache)
  * [Zend Framework 2](https://github.com/widmogrod/zf2-mustache-module)
