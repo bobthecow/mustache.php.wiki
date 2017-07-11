@@ -119,6 +119,11 @@ This currently defaults to false, but will default to true in v3.0.
 
 Enable pragmas across all templates, regardless of the presence of pragma tags in the individual templates.
 
+### `delimiters`  
+
+Customize the tag delimiters used by this engine instance. Note that overriding here changes the delimiters used to parse all templates and partials loaded by this instance. To override just for a single template, use an inline "change delimiters" tag at the start of the template file: `{{=<% %>=}}`.
+
+
 Using all these options
 -----------------------
 
