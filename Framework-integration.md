@@ -15,5 +15,5 @@
  * [Symfony2](https://github.com/bobthecow/BobthecowMustacheBundle)
  * [Yii](https://github.com/Haensel/EMustache)
  * [Zend Framework 2](https://github.com/widmogrod/zf2-mustache-module)
+ * [Bow Framework](https://github.com/papac/bow)
  * [Bingo Framework](https://github.com/ace411/Bingo-Framework)
- * [Bow Framework](https://github.com/papac/framework)
