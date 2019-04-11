@@ -109,10 +109,10 @@ An Array Loader instance loads Mustache Template source by name from an initial 
 ```php
 <?php
 
-$loader = new Mustache_Loader_ArrayLoader(
+$loader = new Mustache_Loader_ArrayLoader(array(
     'foo' => '{{ bar }}',
     'baz' => 'Hey {{ qux }}!'
-);
+));
 
 $tpl = $loader->load('foo'); // '{{ bar }}'
 ```
