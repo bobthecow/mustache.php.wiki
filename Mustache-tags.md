@@ -161,7 +161,7 @@ When the value is [[callable]] — such as an anonymous function — the callabl
 <b>Willy is awesome.</b>
 ```
 
-A [Lambda Helper](https://github.com/bobthecow/mustache.php/blob/master/src/Mustache/LambdaHelper.php) instance is passed to section lambdas as a second argument, giving them access to a `render` method which will render a string in the current context:
+A [[Lambda helper]] instance is passed to section lambdas as a second argument, giving them access to a `render` method which will render a string in the current context:
 
 **Template:**
 
