@@ -6,7 +6,8 @@ Mustache pragmas are non-standard extensions to [the Mustache spec](https://gith
  * [[FILTERS pragma]]
  * [[ANCHORED-DOT pragma]]
 
-Prior to v3.0.0, Mustache.php also implemented a [[BLOCKS pragma]], but this is now the [[Inheritance]] spec and no longer requires an explicitly enabled pragma.
+> [!NOTE]
+> Prior to v3.0.0, Mustache.php also implemented a [[BLOCKS pragma]], but this is now the [[Inheritance]] spec and no longer requires an explicitly enabled pragma.
 
 
 ### Warning
