@@ -9,7 +9,7 @@ More specifically:
  1. Pipe notation is analogous to dot notation — it can be thought of as syntactic sugar for nested sections.
  2. Filters are just variables in the normal context stack.
      1. With that in mind, name your filters carefully
-     1. If you encounter an unexpected `Mustache_Exception_UnknownFilterException`, it's possible your filter's name conflicts with an existing context variable
+     1. If you encounter an unexpected `UnknownFilterException`, it's possible your filter's name conflicts with an existing context variable
  3. Values are not coerced into strings (or escaped) until they come out the other end of the pipe.
  4. Unlike nested sections, the first value in the pipe is fetched prior to passing it to the next lambda.
  5. If any filter is not found, or is non-callable, an UnexpectedValueException is thrown.
@@ -22,7 +22,7 @@ In practice, they look something like this:
 ```php
 <?php
 
-$mustache = new Mustache_Engine;
+$mustache = new \Mustache\Engine;
 $mustache->addHelper('case', [
     'lower' => function($value) { return strtolower((string) $value); },
     'upper' => function($value) { return strtoupper((string) $value); },
