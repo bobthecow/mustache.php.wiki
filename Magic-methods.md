@@ -4,21 +4,21 @@ Mustache.php supports [PHP magic methods](http://php.net/manual/en/language.oop5
  * `__isset` and `__get`
  * `__invoke`
 
-## `__toString`
+### `__toString`
 
 Whenever an object or value is interpolated in Mustache, it is coerced into a string. This means, if you want to have control over how your object shows up inside `{{ myInstance }}` tags, you'll want to implement the [`__toString`](http://www.php.net/manual/en/language.oop5.magic.php#object.tostring) method.
 
 Note that you *must* return a string from `__toString`. If you return anything else, you'll get anything from an error message in the middle of your template, to a PHP warning, to a full blown meltdown, depending on your current PHP settings.
 
-## `__isset` and `__get`
+### `__isset` and `__get`
 
 These two come in pairs. If you want to use [`__get`](http://www.php.net/manual/en/language.oop5.overloading.php#object.get) magic accessors inside Mustache, you *must* implement `__isset` as well. This is just good practice, in general, but it's essential for Mustache to prevent objects from masking other properties and objects higher on the context stack.
 
-## `__invoke`
+### `__invoke`
 
 Objects which implement [`__invoke`](http://www.php.net/manual/en/language.oop5.magic.php#object.invoke) are considered "callable", and can be used as higher-order sections.
 
-# Note that `__call` is missing
+## Note that `__call` is missing
 
 Unfortunately, PHP lacks an equivalent to `__isset` for `__call`. Short of trying to call a method on an object, there is no way to tell whether it will handle the call. This is fundamentally incompatible with the Mustache context stack. Take this, for example:
 
