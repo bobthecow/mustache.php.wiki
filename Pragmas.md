@@ -1,11 +1,12 @@
-Mustache pragmas are non-standard extensions to [the Mustache spec](https://github.com/mustache/spec). They look like `{{% THIS }}`. Many useful Mustache features were first implemented as pragmas in individual libraries before being added to the spec. This was the case for [[Dot Notation]] and implicit iterators.
+Mustache pragmas are non-standard extensions to [the Mustache spec](https://github.com/mustache/spec). They look like `{{% THIS }}`. Many useful Mustache features were first implemented as pragmas in individual libraries before being added to the spec. This was the case for [[Dot Notation]], implicit iterators, and [[Inheritance]].
 
 
 ### Mustache.php currently implements the following pragmas:
 
  * [[FILTERS pragma]]
- * [[BLOCKS pragma]]
  * [[ANCHORED-DOT pragma]]
+
+Prior to v3.0.0, Mustache.php also implemented a [[BLOCKS pragma]], but this is now the [[Inheritance]] spec and no longer requires an explicitly enabled pragma.
 
 
 ### Warning
