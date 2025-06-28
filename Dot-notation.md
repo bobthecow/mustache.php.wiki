@@ -1,6 +1,3 @@
-Dot Notation
-============
-
 Dot notation is a shortcut syntax for quickly accessing methods or properties of variables.
 
 Given the following context:
