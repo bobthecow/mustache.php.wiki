@@ -5,7 +5,7 @@ By default, `\Mustache\Engine::loadTemplate` and `\Mustache\Engine::render` call
 
 $m = new \Mustache\Engine;
 
-echo $m->render('Hello, {{ planet }}!', array('planet' => 'world')); // Hello, world!
+echo $m->render('Hello, {{ planet }}!', ['planet' => 'world']); // Hello, world!
 ```
 
 You could load your template from the filesystem with a `file_get_contents` call, or load it from a database, or code it directly in your source as a string. While this is okay for trivial templates, it gets old really fast. To allow more advanced template lookups, Mustache supports template loaders.
@@ -15,12 +15,12 @@ The most common template loader is the Filesystem Loader. To load your Mustache 
 ```php
 <?php
 
-$m = new \Mustache\Engine(array(
+$m = new \Mustache\Engine([
     'loader' => new \Mustache\Loader\FilesystemLoader(__DIR__ . '/views'),
-));
+]);
 
 // loads template from `views/hello_world.mustache` and renders it.
-echo $m->render('hello_world', array('planet' => 'world'));
+echo $m->render('hello_world', ['planet' => 'world']);
 ```
 
 By default, the Filesystem Loader appends a `.mustache` extension to the template you're attempting to load.  You can configure the extension by passing an options array to the method.
@@ -29,11 +29,11 @@ By default, the Filesystem Loader appends a `.mustache` extension to the templat
 <?php
 
 // use .html instead of .mustache for default template extension
-$options =  array('extension' => '.html');
+$options =  ['extension' => '.html'];
 
-$m = new \Mustache\Engine(array(
+$m = new \Mustache\Engine([
     'loader' => new \Mustache\Loader\FilesystemLoader(__DIR__ . '/views', $options),
-));
+]);
 
 ```
 
@@ -44,15 +44,15 @@ The most naïve partials loading is done with an Array Loader:
 ```php
 <?php
 
-$m = new \Mustache\Engine(array(
-    'partials' => array(
+$m = new \Mustache\Engine([
+    'partials' => [
         'foo' => 'This is {{ foo }}',
         'bar' => 'Foo is not {{ bar }}',
-    )
-));
+    ],
+]);
 
 // loads the partial from our partials array:
-echo $m->render('{{> foo }} ... {{> bar }}', array('foo' => 'FOO', 'bar' => 'BAR'));
+echo $m->render('{{> foo }} ... {{> bar }}', ['foo' => 'FOO', 'bar' => 'BAR']);
 ```
 
 Like the String Loader used for normal templates, passing a partials array can get old really fast in all but the most trivial use cases.
@@ -62,9 +62,9 @@ If you supply a template loader to Mustache Engine, it will find partials using 
 ```php
 <?php
 
-$m = new \Mustache\Engine(array(
-    'loader' => new \Mustache\Loader\FilesystemLoader(__DIR__.'/views'),
-));
+$m = new \Mustache\Engine([
+    'loader' => new \Mustache\Loader\FilesystemLoader(__DIR__ . '/views'),
+]);
 
 // `{{> foo }}` would look for a partial in `views/foo.mustache`
 ```
@@ -89,10 +89,10 @@ Because our partials are in a `views` subdirectory, we have two options. We coul
 ```php
 <?php
 
-$m = new \Mustache\Engine(array(
+$m = new \Mustache\Engine([
     'loader'          => new \Mustache\Loader\FilesystemLoader(__DIR__ . '/views'),
     'partials_loader' => new \Mustache\Loader\FilesystemLoader(__DIR__ . '/views/partials'),
-));
+]);
 ```
 
 ```html+jinja
@@ -109,10 +109,10 @@ An Array Loader instance loads Mustache Template source by name from an initial 
 ```php
 <?php
 
-$loader = new \Mustache\Loader\ArrayLoader(array(
+$loader = new \Mustache\Loader\ArrayLoader([
     'foo' => '{{ bar }}',
     'baz' => 'Hey {{ qux }}!'
-));
+]);
 
 $tpl = $loader->load('foo'); // '{{ bar }}'
 ```
@@ -128,7 +128,7 @@ A Filesystem Loader instance loads Mustache Template source from the filesystem 
 <?php
 
 $loader = new \Mustache\Loader\FilesystemLoader(__DIR__ . '/views');
-$tpl = $loader->load('foo'); // equivalent to `file_get_contents(dirname(__FILE__).'/views/foo.mustache');
+$tpl = $loader->load('foo'); // equivalent to `file_get_contents(__DIR__ . '/views/foo.mustache');
 ```
 
 This is probably the most useful Mustache Loader implementation. It can be used for partials and normal Templates:
@@ -136,10 +136,10 @@ This is probably the most useful Mustache Loader implementation. It can be used 
 ```php
 <?php
 
-$m = new \Mustache\Engine(array(
+$m = new \Mustache\Engine([
      'loader'          => new \Mustache\Loader\FilesystemLoader(__DIR__ . '/views'),
      'partials_loader' => new \Mustache\Loader\FilesystemLoader(__DIR__ . '/views/partials'),
-));
+]);
 ```
 
 
@@ -173,9 +173,9 @@ The Inline Loader is well-suited to micro-frameworks such as Silex:
 
 // ...
 
-$app->register(new MustacheServiceProvider, array(
+$app->register(new MustacheServiceProvider, [
     'mustache.loader' => new \Mustache\Loader\InlineLoader(__FILE__, __COMPILER_HALT_OFFSET__)
-));
+]);
 
 $app->get('/{name}', function($name) use ($app) {
     return $app['mustache']->render('hello', compact('name'));
@@ -198,10 +198,10 @@ The Cascading Loader is a meta-Loader which delegates to other Loader instances.
 ```php
 <?php
 
-$loader = new \Mustache\Loader\CascadingLoader(array(
+$loader = new \Mustache\Loader\CascadingLoader([
     new \Mustache\Loader\InlineLoader(__FILE__, __COMPILER_HALT_OFFSET__),
-    new \Mustache\Loader\FilesystemLoader(__DIR__.'/templates')
-));
+    new \Mustache\Loader\FilesystemLoader(__DIR__ . '/templates')
+]);
 ```
 
 
@@ -223,7 +223,7 @@ This is the default Template Loader instance used by Mustache:
 
 $m = new \Mustache\Engine;
 $tpl = $m->loadTemplate('{{ foo }}');
-echo $tpl->render(array('foo' => 'bar')); // "bar"
+echo $tpl->render(['foo' => 'bar']); // "bar"
 ```
 
 

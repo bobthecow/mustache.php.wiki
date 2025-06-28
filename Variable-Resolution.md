@@ -8,13 +8,13 @@ Given the following context:
 
 ```php
 <?php
-array(
-    'foo' => array(
-        'bar' => array(
+[
+    'foo' => [
+        'bar' => [
             'baz' => 'qux',
-        ),
-    ),
-);
+        ],
+    ],
+];
 ```
 
 and this template:
@@ -29,20 +29,20 @@ This is because each section pushes a new scope onto the context stack. Inside `
 
 ```php
 <?php
-array(
-    'bar' => array(
+[
+    'bar' => [
         'baz' => 'qux',
-    ),
-);
+    ],
+];
 ```
 
 Similarly, inside `{{#bar}}` the section scope is:
 
 ```php
 <?php
-array(
+[
     'baz' => 'qux',
-);
+];
 ```
 
 Which means that the variable `{{baz}}` is resolved in the current section scope. If a value is not found in the current

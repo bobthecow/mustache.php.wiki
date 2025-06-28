@@ -29,7 +29,7 @@ Basic usage
 ```php
 <?php
 $m = new \Mustache\Engine;
-echo $m->render('Hello, {{planet}}!', array('planet' => 'World')); // "Hello, World!"
+echo $m->render('Hello, {{planet}}!', ['planet' => 'World']); // "Hello, World!"
 ```
 
 
@@ -86,15 +86,15 @@ A Mustache logger instance. No logging will occur unless this is set. Using a [P
 
 ### `strict_callables`
 
-Only treat Closure instances and invokable classes as callable. If true, values like `array('ClassName', 'methodName')` and `array($classInstance, 'methodName')`, which are traditionally "callable" in PHP, are not called to resolve variables for interpolation or section contexts. This helps protect against arbitrary code execution when user input is passed directly into the template.
+Only treat Closure instances and invokable classes as callable. If true, values like `['ClassName', 'methodName']` and `[$classInstance, 'methodName']`, which are traditionally "callable" in PHP, are not called to resolve variables for interpolation or section contexts. This helps protect against arbitrary code execution when user input is passed directly into the template.
 
-This currently defaults to false, but will default to true in v3.0.
+This currently defaults to true, but can be disabled to preserve the v2.x behavior.
 
 ### `pragmas`
 
 Enable pragmas across all templates, regardless of the presence of pragma tags in the individual templates.
 
-### `delimiters`  
+### `delimiters`
 
 Customize the tag delimiters used by this engine instance. Note that overriding here changes the delimiters used to parse all templates and partials loaded by this instance. To override just for a single template, use an inline "change delimiters" tag at the start of the template file: `{{=<% %>=}}`.
 
@@ -105,30 +105,27 @@ Using all these options
 ```php
 <?php
 
-require '/path/to/mustache/src/Mustache/Autoloader.php';
-Mustache_Autoloader::register();
-
-$mustache = new Mustache_Engine(array(
+$mustache = new \Mustache\Engine([
     'template_class_prefix' => '__MyTemplates_',
-    'cache' => dirname(__FILE__).'/tmp/cache/mustache',
+    'cache' => __DIR__ . '/tmp/cache/mustache',
     'cache_file_mode' => 0666, // Please, configure your umask instead of doing this :)
     'cache_lambda_templates' => true,
-    'loader' => new Mustache_Loader_FilesystemLoader(dirname(__FILE__).'/views'),
-    'partials_loader' => new Mustache_Loader_FilesystemLoader(dirname(__FILE__).'/views/partials'),
-    'helpers' => array('i18n' => function($text) {
+    'loader' => new \Mustache\Loader\FilesystemLoader(__DIR__ . '/views'),
+    'partials_loader' => new \Mustache\Loader\FilesystemLoader(__DIR__ . '/views/partials'),
+    'helpers' => ['i18n' => function($text) {
         // do something translatey here...
-    }),
+    }],
     'escape' => function($value) {
         return htmlspecialchars($value, ENT_COMPAT, 'UTF-8');
     },
     'charset' => 'ISO-8859-1',
-    'logger' => new Mustache_Logger_StreamLogger('php://stderr'),
+    'logger' => new \Mustache\Logger\StreamLogger('php://stderr'),
     'strict_callables' => true,
-    'pragmas' => [Mustache_Engine::PRAGMA_FILTERS],
-));
+    'pragmas' => [\Mustache\Engine::PRAGMA_FILTERS],
+]);
 
-$tpl = $mustache->loadTemplate('foo'); // loads __DIR__.'/views/foo.mustache';
-echo $tpl->render(array('bar' => 'baz'));
+$tpl = $mustache->loadTemplate('foo'); // loads __DIR__ . '/views/foo.mustache';
+echo $tpl->render(['bar' => 'baz']);
 ```
 
 

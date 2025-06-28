@@ -44,10 +44,10 @@ And the data:
 <?php
 $foo = new Foo;
 $foo->name = 'Bob';
-$tpl->render(array(
+$tpl->render([
   'label' => 'name',
   'foo'   => $foo,
-));
+]);
 ```
 
 This will render as:
