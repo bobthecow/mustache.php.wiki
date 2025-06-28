@@ -6,9 +6,7 @@ We call it "logic-less" because there are no `if` statements, `else` clauses, or
 Prerequisites
 -------------
 
-Mustache.php requires at least **PHP 5.2.x** to run, but [works great in 5.3, 5.4, 5.5, 5.6, 7.0, 7.1 and HHVM, too!](https://travis-ci.org/bobthecow/mustache.php).
-
-The test suite requires at least **PHPUnit 3.5**.
+Mustache.php requires at least **PHP 5.6.x** to run, but works great in the latest PHP versions too!
 
 
 Installation
@@ -19,41 +17,18 @@ Installation
 ```json
 {
     "require": {
-        "mustache/mustache": "~2.5"
+        "mustache/mustache": "~3.0"
     }
 }
 ```
-
-If that doesn't work for you, download the [latest release as a zip](https://github.com/bobthecow/mustache.php/tags), or check out [the Git repo](https://github.com/bobthecow/mustache.php) as a submodule to your project.
 
 
 Basic usage
 -----------
 
-### Setup
-
-First, you'll need an autoloader.
-
- * If you installed Mustache using Composer, your Composer autoloader will handle loading classes.
-
- * If not, you can add Mustache to your [PSR-0 compatible autoloader](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-0.md).
-
- * Otherwise, you will need to register the Mustache autoloader:
-
-    ```php
-    <?php
-    require '/path/to/mustache/src/Mustache/Autoloader.php';
-    Mustache_Autoloader::register();
-    ```
-
-There's no step two, really.
-
-
-### What are you waiting for?
-
 ```php
 <?php
-$m = new Mustache_Engine;
+$m = new \Mustache\Engine;
 echo $m->render('Hello, {{planet}}!', array('planet' => 'World')); // "Hello, World!"
 ```
 
