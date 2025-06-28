@@ -1,4 +1,4 @@
-# Getting started with inheritance
+## Getting started with inheritance
 
 Make sure you're using Mustache.php v3.0.0 or higher.
 
@@ -32,9 +32,9 @@ This returns:
 Hello world!
 ```
 
-# Deep Dive
+## Deep Dive
 
-## Why inheritance?
+### Why inheritance?
 
 Say we have a template named `layout.mustache`. This would be our generic site
 layout template, consisting of all the sorts of things you'd expect in a layout
@@ -48,7 +48,7 @@ In other templating languages this behavior is achieved using a feature
 called template inheritance. Content templates are said "inherit" from layout
 templates.
 
-## Another Example
+### Another Example
 
 Let's take a look at a content template that inherits from a layout template.
 
@@ -102,6 +102,7 @@ Let's take a look at a content template that inherits from a layout template.
 ```
 
 Rendering article.mustache with this context:
+
 ```php
 [
   'article' => [
@@ -135,7 +136,7 @@ would result in this rendered output:
 </html>
 ```
 
-## Caveats
+### Caveats
 
 Many tokens are not allowed directly inside the parent (`{{< }}`) tags including sections
 (`{{# }}`), inverted sections (`{{^ }}`), partials (`{{> }}`) and tokenizer
@@ -150,7 +151,7 @@ in compiler errors:
 
 `{{< foo }}{{=<% %>=}}<%={{ }}=%>{{/ foo }}`
 
-## More Information
+### More Information
 
 Extensive template inheritance tests are available
 [here](https://github.com/bobthecow/mustache.php/blob/main/test/Behavior/InheritanceTest.php).
@@ -158,7 +159,7 @@ Extensive template inheritance tests are available
 The template inheritance spec discussion can be found at this [mustache spec pull
 request](https://github.com/mustache/spec/pull/75).
 
-## Acknowledgements
+### Acknowledgements
 
 Thanks to @sayrer for the template inheritance feature in hogan.js, which we
 stole, tests and all. Much thanks to my coworkers @dtb, @mdg and @benburry at
