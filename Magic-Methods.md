@@ -16,7 +16,7 @@ These two come in pairs. If you want to use [`__get`](http://www.php.net/manual/
 
 ## `__invoke`
 
-In PHP 5.3 or newer, objects which implement [`__invoke`](http://www.php.net/manual/en/language.oop5.magic.php#object.invoke) are considered "callable", and can be used as higher-order sections.
+Objects which implement [`__invoke`](http://www.php.net/manual/en/language.oop5.magic.php#object.invoke) are considered "callable", and can be used as higher-order sections.
 
 # Note that `__call` is missing
 
