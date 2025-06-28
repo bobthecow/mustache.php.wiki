@@ -6,7 +6,7 @@ We call it "logic-less" because there are no `if` statements, `else` clauses, or
 Prerequisites
 -------------
 
-Mustache.php requires at least **PHP 5.6.x** to run, but works great in the latest PHP versions too!
+Mustache.php requires at least **PHP 5.6** to run, but works great in the latest PHP versions too!
 
 
 Installation
@@ -52,6 +52,10 @@ Override default permissions for cache files. Defaults to using the system-defin
 
 Enable template caching for lambda sections. This is generally not recommended, as lambda sections are often too dynamic to benefit from caching.
 
+### `delimiters`
+
+Customize the tag delimiters used by this engine instance. Note that overriding here changes the delimiters used to parse all templates and partials loaded by this instance. To override just for a single template, use an inline "change delimiters" tag at the start of the template file: `{{=<% %>=}}`.
+
 ### `loader`
 
 A Mustache [template loader instance](https://github.com/bobthecow/mustache.php/wiki/Template-Loading). Uses a [StringLoader](https://github.com/bobthecow/mustache.php/wiki/Template-Loading#string-loader) if not specified.
@@ -84,22 +88,48 @@ Character set for `htmlspecialchars`. Defaults to `UTF-8`.
 
 A Mustache logger instance. No logging will occur unless this is set. Using a [PSR-3 compatible](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-3-logger-interface.md) logging library—such as [Monolog](https://github.com/Seldaek/monolog)—is highly recommended. A simple stream logger implementation is available as well.
 
-### `strict_callables`
+### `lambdas`
 
-Only treat Closure instances and invokable classes as callable. If true, values like `['ClassName', 'methodName']` and `[$classInstance, 'methodName']`, which are traditionally "callable" in PHP, are not called to resolve variables for interpolation or section contexts. This helps protect against arbitrary code execution when user input is passed directly into the template.
+By default, "lambdas" are enabled; if a variable resolves to a callable value, that callable is called before interpolation. If a section name resolves to a callable value, it is treated as a "higher order section", and the section content is passed to the callable for processing prior to rendering.
 
-This currently defaults to true, but can be disabled to preserve the v2.x behavior.
+Note that the FILTERS pragma requires lambdas to function, so using FILTERS without lambdas enabled will throw an invalid argument exception.
+
+To disable lambdas and higher order sections entirely, set this to false.
+
+### `inheritance`
+
+By default, templates can extend other templates using the `{{< name}}` and `{{$ block}}` tags. To disable template inheritance, set this to false.
+
+### `dynamic_names`
+
+By default, variables and sections like `{{*name}}` will be resolved dynamically. To disable dynamic name resolution, set this to false.
 
 ### `pragmas`
 
 Enable pragmas across all templates, regardless of the presence of pragma tags in the individual templates.
 
-### `delimiters`
+### `strict_callables`
 
-Customize the tag delimiters used by this engine instance. Note that overriding here changes the delimiters used to parse all templates and partials loaded by this instance. To override just for a single template, use an inline "change delimiters" tag at the start of the template file: `{{=<% %>=}}`.
+Only treat `\Closure` instances and invokable classes as callable. If true, values like `['ClassName', 'methodName']` and `[$classInstance, 'methodName']`, which are traditionally "callable" in PHP, are not called to resolve variables for interpolation or section contexts. This helps protect against arbitrary code execution when user input is passed directly into the template.
+
+Defaults to true, but can be set to false to preserve Mustache.php v2.x behavior. THIS IS NOT RECOMMENDED.
+
+### `buggy_property_shadowing`
+
+Per the Mustache spec, keys of a value higher in the context stack shadow similarly named keys lower in the stack. For example, in the template `{{# foo }}{{ bar }}{{/ foo }}` if the value for `foo` has a method, property, or key named `bar`, it will prevent looking lower in the context stack for a another value named `bar`.
+
+Setting the value of an array key to null prevents lookups higher in the context stack. The behavior should have been identical for object properties (and `\ArrayAccess`) as well, but a bug in the context lookup logic meant that a property which exists but is set to null would not prevent further context lookup.
+
+This bug was fixed in Mustache.php v3.x, but the previous buggy behavior can be preserved by setting this option to true. THIS IS NOT RECOMMENDED.
+
+### `double_render_lambdas`
+
+Double-render lambda return values. By default, the return value of higher order sections that are rendered via the lambda helper will *not* be re-rendered.
+
+To preserve the behavior of Mustache.php v2.x, set this to true. THIS IS NOT RECOMMENDED.
 
 
-Using all these options
+Using these options
 -----------------------
 
 ```php
@@ -120,7 +150,6 @@ $mustache = new \Mustache\Engine([
     },
     'charset' => 'ISO-8859-1',
     'logger' => new \Mustache\Logger\StreamLogger('php://stderr'),
-    'strict_callables' => true,
     'pragmas' => [\Mustache\Engine::PRAGMA_FILTERS],
 ]);
 
