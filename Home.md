@@ -112,7 +112,8 @@ Enable pragmas across all templates, regardless of the presence of pragma tags i
 
 Only treat `\Closure` instances and invokable classes as callable. If true, values like `['ClassName', 'methodName']` and `[$classInstance, 'methodName']`, which are traditionally "callable" in PHP, are not called to resolve variables for interpolation or section contexts. This helps protect against arbitrary code execution when user input is passed directly into the template.
 
-Defaults to true, but can be set to false to preserve Mustache.php v2.x behavior. THIS IS NOT RECOMMENDED.
+> [!CAUTION]
+> Defaults to true, but can be set to false to preserve Mustache.php v2.x behavior. THIS IS NOT RECOMMENDED.
 
 ### `buggy_property_shadowing`
 
@@ -120,13 +121,15 @@ Per the Mustache spec, keys of a value higher in the context stack shadow simila
 
 Setting the value of an array key to null prevents lookups higher in the context stack. The behavior should have been identical for object properties (and `\ArrayAccess`) as well, but a bug in the context lookup logic meant that a property which exists but is set to null would not prevent further context lookup.
 
-This bug was fixed in Mustache.php v3.x, but the previous buggy behavior can be preserved by setting this option to true. THIS IS NOT RECOMMENDED.
+> [!CAUTION]
+> This bug was fixed in Mustache.php v3.x, but the previous buggy behavior can be preserved by setting this option to true. THIS IS NOT RECOMMENDED.
 
 ### `double_render_lambdas`
 
 Double-render lambda return values. By default, the return value of higher order sections that are rendered via the lambda helper will *not* be re-rendered.
 
-To preserve the behavior of Mustache.php v2.x, set this to true. THIS IS NOT RECOMMENDED.
+> [!CAUTION]
+> To preserve the behavior of Mustache.php v2.x, set this to true. THIS IS NOT RECOMMENDED.
 
 
 Using these options
