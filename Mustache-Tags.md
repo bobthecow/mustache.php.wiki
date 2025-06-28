@@ -25,10 +25,10 @@ By default a variable "miss" returns an empty string.
 
 ```php
 <?php
-array(
+[
   'name' => "Chris",
   'company' => '<b>GitHub</b>',
-);
+];
 ```
 
 **Output:**
@@ -59,7 +59,7 @@ The behavior of the section is determined by the value of the key.
 <a id="hashes"></a>
 ### Lists vs Hashes
 
-In most languages there are two distinct array types: list and hash (or whatever you want to call them). Lists should be iterated, hashes should be treated as objects. Mustache follows this paradigm for Ruby, Javascript, Java, Python, etc.
+In most languages there are two distinct array types: list and hash (or whatever you want to call them). Lists should be iterated, hashes should be treated as objects. Mustache follows this paradigm for Ruby, JavaScript, Java, Python, etc.
 
 PHP, however, treats lists and hashes as one primitive type: array. So Mustache.php needs a way to distinguish between arrays which should be iterated, and arrays which should be treated as hashes. Arrays with consecutive numeric indexes (starting with 0) are an iterable list, and anything else is treated as a section context.
 
@@ -82,9 +82,9 @@ Shown.
 
 ```php
 <?php
-array(
+[
   'person' => true,
-);
+];
 ```
 
 **Output:**
@@ -112,13 +112,13 @@ When the value is a non-empty list, the text in the block will be displayed once
 **Data:**
 
 ```
-array(
-  'repo' => array(
-    array('name' => "resque" ),
-    array('name' => "hub" ),
-    array('name' => "rip" ),
-  ),
-);
+[
+  'repo' => [
+    ['name' => "resque"],
+    ['name' => "hub"],
+    ['name' => "rip"],
+  ],
+];
 ```
 
 **Output:**
@@ -147,12 +147,12 @@ When the value is [[callable]] — such as an anonymous function — the callabl
 
 ```php
 <?php
-array(
+[
   'name' => "Willy",
   'wrapped' => function($text) {
     return "<b>" . $text . "</b>";
-  }
-);
+  },
+];
 ```
 
 **Output:**
@@ -175,12 +175,12 @@ A [Lambda Helper](https://github.com/bobthecow/mustache.php/blob/master/src/Must
 
 ```php
 <?php
-array(
+[
   'name' => "Willy",
-  'embiggened' => function($text, Mustache_LambdaHelper $helper) {
+  'embiggened' => function($text, \Mustache\LambdaHelper $helper) {
     return strtoupper($helper->render($text));
-  }
-);
+  },
+];
 ```
 
 **Output:**
@@ -205,11 +205,11 @@ When the value is non-false but not a list, it will be used as the context for a
 
 ```php
 <?php
-array(
-    'person?' => array(
+[
+    'person?' => [
         'name' => 'Jon',
-    ),
-);
+    ],
+];
 ```
 
 **Output:**
@@ -237,7 +237,7 @@ Inside a section context, the implicit iterator refers to the current loop value
 
 ```php
 <?php
-array('colors' => array('red', 'blue', 'green'));
+['colors' => ['red', 'blue', 'green']];
 ```
 
 **Output:**
@@ -271,9 +271,9 @@ While sections can be used to render text one or more times based on the value o
 
 ```php
 <?php
-array(
-    'repo' => array(),
-);
+[
+    'repo' => [],
+];
 ```
 
 **Output:**
