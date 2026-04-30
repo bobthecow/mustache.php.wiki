@@ -72,6 +72,8 @@ An array of Mustache partials. Useful for quick-and-dirty string template loadin
 
 An array of 'helpers'. Helpers can be global variables or objects, closures (e.g. for higher order sections), or any other valid Mustache context value. They will be prepended to the context stack, so they will be available in any template loaded by this Mustache instance.
 
+See the [[Helper and filter cookbook]] for examples.
+
 ### `escape`
 
 An 'escape' callback, responsible for escaping double-mustache variables. Defaults to `htmlspecialchars`.

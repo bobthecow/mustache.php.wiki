@@ -61,6 +61,9 @@ For example, when resolving `{{#foo}}{{bar}}{{/foo}}`, Mustache follows this pat
  2. If `bar` has not been found, check the next higher scope for `bar` — continuing until it reaches the global scope.
  3. If no scope contains a valid value for `bar`, return an empty string.
 
+> [!NOTE]
+> To restrict a section so missing values do not fall back to parent scopes, see the `only` helper in the [[Helper and filter cookbook]].
+
 Note that the resolution for [[dot notation]] differs somewhat. When resolving `{{foo.bar.baz}}`, Mustache follows this pattern:
 
  1. Using the method described above, find `foo` anywhere in the context stack.

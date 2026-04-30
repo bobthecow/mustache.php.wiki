@@ -45,6 +45,9 @@ But this wouldn't do what you'd expect. Rendering `{{ href }}` as a fallback for
 
 Without the `{{% ANCHORED-DOT }}` pragma, each link in the data we pass to our template has to have an empty `title` value to prevent a context stack lookup.
 
+> [!NOTE]
+> For section-level context masking, see the `only` helper in the [[Helper and filter cookbook]].
+
 This template, however, renders exactly as you'd expect:
 
 ```html+jinja

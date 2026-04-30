@@ -6,7 +6,7 @@ Mustache pragmas are non-standard extensions to [the Mustache spec](https://gith
 
 ## Supported pragmas
 
- * [[FILTERS pragma]]
+ * [[FILTERS pragma]] — see also the [[Helper and filter cookbook]] for common helper/filter patterns
  * [[ANCHORED-DOT pragma]]
 
 > [!NOTE]

@@ -17,6 +17,9 @@ More specifically:
     You can't use 'em in partial tags. (are Pragma are executed only on template itself, doesn't work on `{{< partial }}` or parent `{{% BLOCKS }}`
  7. Filters are not intended to replace a proper View or ViewModel. While they can be (ab)used to add logic to your templates, please resist the temptation and keep your logic in code.
 
+> [!NOTE]
+> If a filter is missing or resolves to a non-callable value, Mustache.php will throw an `UnknownFilterException`. Define the filter as a helper, or check whether a context value is shadowing the helper name.
+
 In practice, they look something like this:
 
 ```php
@@ -43,3 +46,6 @@ echo $mustache->render($tpl, [
 ```
 
 See [mustache/spec#41](https://github.com/mustache/spec/issues/41) for the discussion on including this pragma in the Mustache spec.
+
+> [!NOTE]
+> See the [[Helper and filter cookbook]] for examples of common helpers, filtered sections, PHP-style `foreach` iteration, loop state, and boolean list tests.

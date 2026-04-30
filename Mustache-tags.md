@@ -63,10 +63,16 @@ In most languages there are two distinct array types: list and hash (or whatever
 
 PHP, however, treats lists and hashes as one primitive type: array. So Mustache.php needs a way to distinguish between arrays which should be iterated, and arrays which should be treated as hashes. Arrays with consecutive numeric indexes (starting with 0) are an iterable list, and anything else is treated as a section context.
 
+> [!NOTE]
+> To iterate an associative array as key/value pairs, see the `foreach` example in the [[Helper and filter cookbook]].
+
 
 ### False Values or Empty Lists
 
 If the person key exists and has a value of false or an empty list, the HTML between the pound and slash will not be displayed.
+
+> [!NOTE]
+> To test whether a list is empty without iterating it, see the `empty?` example in the [[Helper and filter cookbook]].
 
 
 **Template:**
