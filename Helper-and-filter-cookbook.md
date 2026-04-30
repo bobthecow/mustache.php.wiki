@@ -44,6 +44,71 @@ $mustache = new \Mustache\Engine([
 {{ tags | join }}
 ```
 
+## Translating template strings
+
+Use a section helper for template strings that should be translated. The helper receives the raw section body, returns a translated template string, and Mustache renders the result in the current context:
+
+```php
+<?php
+
+$translations = [
+    'Hello.' => 'Hola.',
+    'My name is {{ name }}.' => 'Me llamo {{ name }}.',
+];
+
+$mustache = new \Mustache\Engine([
+    'helpers' => [
+        'i18n' => fn ($text) => $translations[$text] ?? $text,
+    ],
+]);
+```
+
+```html+jinja
+{{# i18n }}Hello.{{/ i18n }}
+{{# i18n }}My name is {{ name }}.{{/ i18n }}
+```
+
+If your application already uses gettext or WordPress translations, prefer using that translation system directly:
+
+```php
+<?php
+
+$mustache = new \Mustache\Engine([
+    'helpers' => [
+        'i18n' => fn ($text) => gettext($text),
+    ],
+]);
+```
+
+For existing gettext catalogs with `%s` placeholders, map Mustache tags to placeholders before lookup, then put the tags back so Mustache can render them:
+
+```php
+<?php
+
+$mustache = new \Mustache\Engine([
+    'helpers' => [
+        'i18n' => function ($text) {
+            $tags = [];
+
+            $message = preg_replace_callback('/{{\s*[^}]+\s*}}/', function ($matches) use (&$tags) {
+                $tags[] = $matches[0];
+
+                return '%s';
+            }, $text);
+
+            return vsprintf(gettext($message), $tags);
+        },
+    ],
+]);
+```
+
+```html+jinja
+{{# i18n }}Account balance: {{ balance }}{{/ i18n }}
+```
+
+> [!NOTE]
+> `xgettext` and Poedit keyword extraction look for function calls, not Mustache section tags. To build `.pot` files from templates, add a Mustache-aware extraction step that walks parsed templates and extracts the `i18n` section bodies.
+
 ## Named date formats
 
 Filters do not take arguments. To support multiple date formats, group named formatters under a helper and choose the format by name:
@@ -304,6 +369,9 @@ This is similar to [[ANCHORED-DOT pragma]], which anchors an individual name loo
 * [[Mustache tags]]
 * [[Variable Resolution]]
 * [[ANCHORED-DOT pragma]]
+* [i18n with parameters discussion](https://stackoverflow.com/questions/8695970/mustache-i18n-with-parameters)
+* [Mustache spec i18n discussion](https://github.com/mustache/spec/issues/24)
+* [Mustache.php i18n and gettext discussion](https://github.com/bobthecow/mustache.php/issues/69)
 * [Filtered section and `only` helper discussion](https://github.com/bobthecow/mustache.php/pull/129)
 * [Simple FILTERS example fixture](https://github.com/bobthecow/mustache.php/commit/3f492a1bf54dc8b62dc42300d28b6ee06c47529a)
 * [EnumerationPresenter](https://gist.github.com/bobthecow/6fca9932812a402ded39)
