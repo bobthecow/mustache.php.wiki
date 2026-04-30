@@ -99,6 +99,9 @@ $m = new \Mustache\Engine([
 {{> bar }}
 ```
 
+> [!NOTE]
+> To choose a partial name from the current context, see [[Dynamic names]].
+
 
 ## Available loaders
 

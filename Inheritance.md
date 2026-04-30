@@ -32,6 +32,9 @@ This returns:
 Hello world!
 ```
 
+> [!NOTE]
+> To choose a parent template name from the current context, see [[Dynamic names]].
+
 ## Deep Dive
 
 ### Why inheritance?

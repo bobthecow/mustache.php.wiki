@@ -316,6 +316,9 @@ Partials are rendered at runtime (as opposed to compile time), so recursive part
 
 They also inherit the calling context. In this way you may want to think of partials as includes, or template expansion, even though it's not literally true.
 
+> [!NOTE]
+> To choose a partial name from the current context, see [[Dynamic names]].
+
 For example, this template:
 
 ```html+jinja

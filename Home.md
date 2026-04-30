@@ -100,11 +100,11 @@ To disable lambdas and higher order sections entirely, set this to false.
 
 ### `inheritance`
 
-By default, templates can extend other templates using the `{{< name}}` and `{{$ block}}` tags. To disable template inheritance, set this to false.
+By default, templates can extend other templates using the `{{< name }}` and `{{$ block }}` tags. To disable template inheritance, set this to false.
 
 ### `dynamic_names`
 
-By default, variables and sections like `{{*name}}` will be resolved dynamically. To disable dynamic name resolution, set this to false.
+By default, partial and parent tags can use [[dynamic names]] like `{{> *partial }}` and `{{< *layout }}`. To disable dynamic name resolution, set this to false.
 
 ### `pragmas`
 
@@ -172,4 +172,6 @@ Further documentation
  * [[Magic methods]]
  * [[Pragmas]]
  * [[Template loading]]
+ * [[Dynamic names]]
+ * [[Helper and filter cookbook]]
  * [[Framework integration]]
