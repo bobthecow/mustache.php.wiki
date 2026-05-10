@@ -139,6 +139,30 @@ would result in this rendered output:
 </html>
 ```
 
+### Nested parent blocks
+
+Block overrides are scoped to the parent template they belong to. This means nested layouts can safely reuse common block names like `content` without leaking overrides into each other:
+
+```html+jinja
+{{< base }}
+  {{$ content }}
+    {{< card }}
+      {{$ content }}Hello!{{/ content }}
+    {{/ card }}
+  {{/ content }}
+{{/ base }}
+```
+
+The inner `content` override applies to `card`, not `base`, so nested parent templates behave like independent layout boundaries.
+
+### Strict extra block checks
+
+When `strict_tags` includes `\Mustache\Engine::STRICT_EXTRA_BLOCKS`, Mustache throws an `UnknownBlockException` for block overrides that cannot be matched to a rendered parent template.
+
+Validation happens as parent templates are resolved for rendering. This means an override is accepted when the resolved parent declares that block, even if the block itself is inside a false section and does not render. If a parent tag is skipped by a section or another runtime condition, Mustache does not validate overrides against templates on that skipped path.
+
+See [[Strict tags]] for the full strict tag reference.
+
 ### Caveats
 
 Many tokens are not allowed directly inside the parent (`{{< }}`) tags including sections

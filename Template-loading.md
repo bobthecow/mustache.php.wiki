@@ -37,6 +37,21 @@ $m = new \Mustache\Engine([
 
 ```
 
+For local filesystem paths, the Filesystem Loader resolves requested template names and rejects anything outside the configured base directory, including path traversal and null-byte template names. To preserve the old behavior, set `allow_unsafe_template_names` to true:
+
+```php
+<?php
+
+$options = ['allow_unsafe_template_names' => true];
+
+$m = new \Mustache\Engine([
+    'loader' => new \Mustache\Loader\FilesystemLoader(__DIR__ . '/views', $options),
+]);
+```
+
+> [!CAUTION]
+> This disables path containment checks and is not recommended.
+
 ## Partials loading
 
 The most naïve partials loading is done with an Array Loader:

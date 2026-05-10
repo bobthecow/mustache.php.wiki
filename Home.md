@@ -86,6 +86,15 @@ The type argument for `htmlspecialchars`. Defaults to `ENT_COMPAT`, but you may 
 
 Character set for `htmlspecialchars`. Defaults to `UTF-8`.
 
+### `debug_rendering`
+
+Capture extra rendering context when rendering fails. Mustache wraps the original exception in a `\Mustache\Exception\RenderingException` with the active Mustache tag stack.
+
+Set this to `\Mustache\Engine::DEBUG_RENDERING_ALWAYS` to collect traces during every render, `\Mustache\Engine::DEBUG_RENDERING_ON_EXCEPTION` to rerender failed templates with trace collection enabled, or `\Mustache\Engine::DEBUG_RENDERING_NEVER` to disable rendering debug context.
+
+> [!WARNING]
+> `DEBUG_RENDERING_ALWAYS` adds trace collection to every render, with up to a 25% performance penalty. `DEBUG_RENDERING_ON_EXCEPTION` keeps successful renders fast, but failed templates render twice, so watch out for side effects in lambdas, helpers, or custom escaping callbacks.
+
 ### `logger`
 
 A Mustache logger instance. No logging will occur unless this is set. Using a [PSR-3 compatible](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-3-logger-interface.md) logging library—such as [Monolog](https://github.com/Seldaek/monolog)—is highly recommended. A simple stream logger implementation is available as well.
@@ -109,6 +118,12 @@ By default, partial and parent tags can use [[dynamic names]] like `{{> *partial
 ### `pragmas`
 
 Enable pragmas across all templates, regardless of the presence of pragma tags in the individual templates.
+
+### `strict_tags`
+
+Treat selected missing Mustache tags and non-stringable output as rendering failures. Set this to `true` to enable all strict tag checks, `false` to disable them, or pass a bitmask of `\Mustache\Engine::STRICT_*` constants.
+
+See [[Strict tags]] for the available checks and inheritance block override behavior.
 
 ### `strict_callables`
 
@@ -145,17 +160,28 @@ $mustache = new \Mustache\Engine([
     'cache' => __DIR__ . '/tmp/cache/mustache',
     'cache_file_mode' => 0666, // Please, configure your umask instead of doing this :)
     'cache_lambda_templates' => true,
+    'delimiters' => '<% %>',
     'loader' => new \Mustache\Loader\FilesystemLoader(__DIR__ . '/views'),
     'partials_loader' => new \Mustache\Loader\FilesystemLoader(__DIR__ . '/views/partials'),
+    'partials' => ['foo' => file_get_contents(__DIR__ . '/views/partials/foo.mustache')],
     'helpers' => ['i18n' => function($text) {
         // do something translatey here...
     }],
     'escape' => function($value) {
         return htmlspecialchars($value, ENT_COMPAT, 'UTF-8');
     },
+    'entity_flags' => ENT_QUOTES,
     'charset' => 'ISO-8859-1',
+    'debug_rendering' => \Mustache\Engine::DEBUG_RENDERING_ON_EXCEPTION,
     'logger' => new \Mustache\Logger\StreamLogger('php://stderr'),
+    'lambdas' => true,
+    'inheritance' => true,
+    'dynamic_names' => true,
     'pragmas' => [\Mustache\Engine::PRAGMA_FILTERS],
+    'strict_tags' => \Mustache\Engine::STRICT_INTERPOLATION | \Mustache\Engine::STRICT_PARTIALS,
+    'strict_callables' => true,
+    'buggy_property_shadowing' => false,
+    'double_render_lambdas' => false,
 ]);
 
 $tpl = $mustache->loadTemplate('foo'); // loads __DIR__ . '/views/foo.mustache';
