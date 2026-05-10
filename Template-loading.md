@@ -160,6 +160,32 @@ $m = new \Mustache\Engine([
 ]);
 ```
 
+### [Production Filesystem Loader][production-loader]
+
+A Production Filesystem Loader works like the Filesystem Loader, but returns template source objects with filesystem metadata for better compiled-template cache behavior. If a compiled template already exists in the cache and its source key is still valid, Mustache can reuse the compiled template without reading the template file again.
+
+```php
+<?php
+
+$m = new \Mustache\Engine([
+    'cache'  => __DIR__ . '/cache/mustache',
+    'loader' => new \Mustache\Loader\ProductionFilesystemLoader(__DIR__ . '/views'),
+]);
+```
+
+By default, cache invalidation uses template file `mtime` and `size`. You can choose different `stat()` properties with `stat_props`, or disable stat-based invalidation entirely:
+
+```php
+<?php
+
+$loader = new \Mustache\Loader\ProductionFilesystemLoader(__DIR__ . '/views', [
+    'stat_props' => null,
+]);
+```
+
+> [!CAUTION]
+> If you disable stat-based invalidation, you must clear the template cache yourself when templates change. Make it part of your build or deploy process.
+
 
 ### [Inline Loader][inline-loader]
 
@@ -247,6 +273,7 @@ echo $tpl->render(['foo' => 'bar']); // "bar"
 
  [array-loader]:      https://github.com/bobthecow/mustache.php/blob/master/src/Mustache/Loader/ArrayLoader.php
  [filesystem-loader]: https://github.com/bobthecow/mustache.php/blob/master/src/Mustache/Loader/FilesystemLoader.php
+ [production-loader]: https://github.com/bobthecow/mustache.php/blob/master/src/Mustache/Loader/ProductionFilesystemLoader.php
  [inline-loader]:     https://github.com/bobthecow/mustache.php/blob/master/src/Mustache/Loader/InlineLoader.php
  [cascading-loader]:  https://github.com/bobthecow/mustache.php/blob/master/src/Mustache/Loader/CascadingLoader.php
  [string-loader]:     https://github.com/bobthecow/mustache.php/blob/master/src/Mustache/Loader/StringLoader.php
