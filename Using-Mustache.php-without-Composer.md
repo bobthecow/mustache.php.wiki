@@ -1,4 +1,4 @@
-Mustache.php works fine without Composer. There are no runtime package dependencies to install. Composer handles downloading the library and autoloading its PHP classes, and you can handle both yourself.
+Mustache.php works fine without Composer. There are no runtime package dependencies to install. Composer handles downloading the library and autoloading its PHP classes, but you can certainly handle both yourself.
 
 > [!NOTE]
 > These examples are for Mustache.php v3.x.
