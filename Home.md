@@ -12,7 +12,7 @@ Mustache.php requires at least **PHP 5.6** to run, but works great in the latest
 Installation
 ------------
 
-[Use Composer](http://getcomposer.org/). Add `mustache/mustache` to your project's `composer.json`:
+If you use [Composer](http://getcomposer.org/), add `mustache/mustache` to your project's `composer.json`:
 
 ```json
 {
@@ -22,6 +22,7 @@ Installation
 }
 ```
 
+It's also possible [[use Mustache without Composer|Using Mustache.php without Composer]].
 
 Basic usage
 -----------
@@ -201,3 +202,4 @@ Further documentation
  * [[Dynamic names]]
  * [[Helper and filter cookbook]]
  * [[Framework integration]]
+ * [[Using Mustache without Composer|Using Mustache.php without Composer]]
